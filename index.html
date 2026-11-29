@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh tự có ý, mỹ tự có hồn</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #1d1714;
+      --bg-paper: #f7f2e7;
+      --bg-card: #efe7d6;
+      --bg-card-hover: #e7dcc5;
+      --ink-dark: #261d17;
+      --ink-muted: #66584b;
+      --accent-wood: #5a3825;
+      --accent-gold: #9c7244;
+      --status-free-bg: #e3ece2;
+      --status-free-text: #2f5d34;
+      --status-taken-bg: #f3e1df;
+      --status-taken-text: #8c2727;
+      --border-subtle: rgba(90, 56, 37, 0.16);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-outer);
+      color: var(--ink-dark);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+      padding: 20px 14px 48px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 680px;
+      background-color: var(--bg-paper);
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border: 1px solid rgba(255, 248, 235, 0.12);
+    }
+
+    .hero {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(24, 17, 13, 0.35) 0%, rgba(24, 17, 13, 0.88) 100%),
+        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+      padding: 36px 24px 30px;
+      color: #fbf7ef;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(251, 247, 239, 0.14);
+      border: 1px solid rgba(251, 247, 239, 0.25);
+      margin-bottom: 18px;
+      backdrop-filter: blur(6px);
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 6vw, 2.75rem);
+      font-weight: 700;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      color: rgba(251, 247, 239, 0.85);
+      max-width: 520px;
+    }
+
+    .hero-meta {
+      margin-top: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      font-size: 12px;
+      color: #e8d5b7;
+    }
+
+    .sync-pill {
+      background: rgba(0, 0, 0, 0.35);
+      border: 1px solid rgba(232, 213, 183, 0.28);
+      padding: 5px 11px;
+      border-radius: 999px;
+    }
+
+    .content {
+      padding: 24px 22px 28px;
+    }
+
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .section-heading h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .reset-link {
+      background: none;
+      border: none;
+      color: var(--accent-wood);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .filter-box {
+      background: #f2ead9;
+      border: 1px solid var(--border-subtle);
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 22px;
+    }
+
+    .search-wrap {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 42px 12px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(90, 56, 37, 0.25);
+      background: #fffdf9;
+      font-size: 0.95rem;
+      color: var(--ink-dark);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-wood);
+      box-shadow: 0 0 0 3px rgba(90, 56, 37, 0.1);
+    }
+
+    .clear-btn {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: #e7dcc5;
+      border: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--ink-dark);
+      display: none;
+    }
+
+    .clear-btn.visible {
+      display: block;
+    }
+
+    .suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      align-items: center;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    .chip-suggest {
+      background: #fffdf9;
+      border: 1px solid var(--border-subtle);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      color: var(--accent-wood);
+      font-weight: 600;
+    }
+
+    .chip-suggest:hover {
+      background: var(--bg-card);
+    }
+
+    .filter-group {
+      margin-top: 12px;
+    }
+
+    .filter-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      margin-bottom: 7px;
+      display: block;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: #fffdf9;
+      color: var(--ink-dark);
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pill.active {
+      background: var(--accent-wood);
+      color: #fffaf0;
+      border-color: var(--accent-wood);
+    }
+
+    .result-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+    }
+
+    .name-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .name-card {
+      background: #fffdf9;
+      border: 1px solid var(--border-subtle);
+      border-radius: 16px;
+      padding: 16px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .name-card:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 20px rgba(90, 56, 37, 0.08);
+    }
+
+    .name-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .name-title-group {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .name-vi {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--ink-dark);
+    }
+
+    .name-han {
+      font-family: 'Noto Serif SC', serif;
+      font-size: 1.15rem;
+      color: var(--accent-gold);
+    }
+
+    .status-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .status-free {
+      background: var(--status-free-bg);
+      color: var(--status-free-text);
+    }
+
+    .status-taken {
+      background: var(--status-taken-bg);
+      color: var(--status-taken-text);
+    }
+
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .meta-tag {
+      font-size: 0.76rem;
+      background: var(--bg-card);
+      color: var(--ink-muted);
+      padding: 3px 9px;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+
+    .meaning-text {
+      font-size: 0.9rem;
+      color: #3b2f27;
+      margin-bottom: 12px;
+    }
+
+    .card-actions {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .copy-btn {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--accent-wood);
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background: var(--bg-card-hover);
+    }
+
+    mark {
+      background: #f5d88c;
+      color: var(--ink-dark);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 18px;
+      background: #f2ead9;
+      border-radius: 16px;
+      color: var(--ink-muted);
+    }
+
+    .quote-footer {
+      margin-top: 28px;
+      padding: 20px 16px 8px;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--accent-wood);
+    }
+
+    @media (max-width: 520px) {
+      body {
+        padding: 0;
+      }
+      .app-shell {
+        border-radius: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div class="hero-badge">Thư Các Danh Tự Cổ Phong</div>
+      <h1>Danh tự có ý, mỹ tự có hồn.</h1>
+      <p>Không gian sưu tầm và lưu giữ những danh tự.</p>
+      <div class="hero-meta">
+        <span class="sync-pill" id="syncStatus">Đang dùng dữ liệu mẫu</span>
+        <span id="totalCounter">0 danh tự</span>
+      </div>
+    </header>
+
+    <main class="content">
+      <div class="section-heading">
+        <h2>Tra cứu danh tự</h2>
+        <button class="reset-link" id="resetAllBtn" type="button">Đặt lại tất cả</button>
+      </div>
+
+      <section class="filter-box" aria-label="Tìm kiếm và bộ lọc">
+        <div class="search-wrap">
+          <input
+            id="searchInput"
+            class="search-input"
+            type="text"
+            placeholder="Tìm tên theo chữ cái (ví dụ: Mai, Hoài, Tuyết...)"
+            autocomplete="off"
+          />
+          <button id="clearSearchBtn" class="clear-btn" type="button" title="Xóa từ khóa">✕</button>
+          <div class="suggestions" id="autoSuggest"></div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Thể loại</span>
+          <div class="pills" id="typePills">
+            <button class="pill active" data-type="Tất cả" type="button">Tất cả</button>
+            <button class="pill" data-type="Nam" type="button">Nam</button>
+            <button class="pill" data-type="Nữ" type="button">Nữ</button>
+            <button class="pill" data-type="Trung tính" type="button">Trung tính</button>
+            <button class="pill" data-type="Đôi nam" type="button">Đôi nam</button>
+            <button class="pill" data-type="Đôi nữ" type="button">Đôi nữ</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Số chữ</span>
+          <div class="pills" id="lengthPills">
+            <button class="pill active" data-length="Tất cả" type="button">Tất cả</button>
+            <button class="pill" data-length="2 chữ" type="button">Tên 2 chữ</button>
+            <button class="pill" data-length="3 chữ" type="button">Tên 3 chữ</button>
+            <button class="pill" data-length="4 chữ" type="button">Tên 4 chữ</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <span class="filter-label">Trạng thái</span>
+          <div class="pills" id="statusPills">
+            <button class="pill active" data-status="Tất cả" type="button">Tất cả</button>
+            <button class="pill" data-status="Còn trống" type="button">Chưa có chủ</button>
+            <button class="pill" data-status="Đã có chủ" type="button">Đã có chủ</button>
+          </div>
+        </div>
+      </section>
+
+      <div class="result-bar">
+        <span id="resultCount">Đang hiển thị...</span>
+        <span id="activeFiltersText"></span>
+      </div>
+
+      <section class="name-list" id="nameList"></section>
+
+      <footer class="quote-footer">
+        「 Mỗi danh tự là một câu chuyện được lưu truyền. 」
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // 
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRtN3-EGIq0a7FdWulv_6GW3jAF3BQaicxqOVmEPkae9sP5wf0HMQTyBP1MSRTYntQ1rSLvtcSmUoXB/pub?gid=0&single=true&output=csv";
+
+    const SAMPLE_NAMES = [
+      {
+        id: 1,
+        name: "Cảo Hoài",
+        hanzi: "皓怀",
+        type: "Nữ",
+        length: "2 chữ",
+        status: "chưa chủ",
+        meaning: "Cảo (皓): trắng, sáng, trong sáng, tinh khiết. Hoài (怀): hoài bão, tấm lòng, tâm hồn. — Dụng ý: gợi hình ảnh người có tâm hồn thanh khiết và hoài bão tốt đẹp."
+      },
+      {
+        id: 2,
+        name: "Bùi Cảnh Hành & Thẩm Yến Sơ",
+        hanzi: "裴景行 · 沈宴初",
+        type: "Đôi nam",
+        length: "3 chữ",
+        status: "Còn trống",
+        meaning: "Cặp danh tự nam phong nhã, một người quang minh lỗi lạc, một người ôn nhuận như ngọc."
+      },
+      {
+        id: 3,
+        name: "Tuyết Mai & Vãn Tây Mi",
+        hanzi: "雪梅 · 晚西眉",
+        type: "Đôi nữ",
+        length: "3 chữ",
+        status: "Còn trống",
+        meaning: "Cặp danh tự nữ thanh nhã, mang sắc thái băng thanh ngọc khiết và dịu dàng cổ điển."
+      },
+      {
+        id: 4,
+        name: "Tạ Vân Khê",
+        hanzi: "谢云溪",
+        type: "Trung tính",
+        length: "3 chữ",
+        status: "Còn trống",
+        meaning: "Mây nhẹ trôi bên dòng suối nhỏ, gợi cảm giác tiêu dao, tự tại."
+      }
+    ];
+
+    let allNames = [...SAMPLE_NAMES];
+    const state = {
+      search: "",
+      type: "Tất cả",
+      length: "Tất cả",
+      status: "Tất cả"
+    };
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let cur = "";
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+        if (ch === '"' && inQuotes && next === '"') {
+          cur += '"';
+          i++;
+        } else if (ch === '"') {
+          inQuotes = !inQuotes;
+        } else if (ch === "," && !inQuotes) {
+          row.push(cur.trim());
+          cur = "";
+        } else if ((ch === "\n" || ch === "\r") && !inQuotes) {
+          if (ch === "\r" && next === "\n") i++;
+          row.push(cur.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = [];
+          cur = "";
+        } else {
+          cur += ch;
+        }
+      }
+      if (cur.length > 0 || row.length > 0) {
+        row.push(cur.trim());
+        if (row.some(cell => cell !== "")) rows.push(row);
+      }
+
+      if (rows.length < 2) return [];
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+      return rows.slice(1).map((cols, idx) => {
+        const obj = {};
+        headers.forEach((h, i) => {
+          obj[h] = cols[i] || "";
+        });
+        return {
+          id: obj.id || idx + 1,
+          name: obj.name || "",
+          hanzi: obj.hanzi || "",
+          type: obj.type || obj.gender || "Trung tính",
+          length: obj.length || "3 chữ",
+          status: obj.status || "Còn trống",
+          meaning: obj.meaning || ""
+        };
+      }).filter(item => item.name);
+    }
+
+    async function loadData() {
+      const syncEl = document.getElementById("syncStatus");
+      if (!GOOGLE_SHEET_CSV_URL) {
+        allNames = [...SAMPLE_NAMES];
+        syncEl.textContent = "Đang hiển thị danh sách mẫu";
+        render();
+        return;
+      }
+
+      try {
+        syncEl.textContent = "Đang đồng bộ Google Sheets...";
+        const res = await fetch(GOOGLE_SHEET_CSV_URL + (GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?") + "_t=" + Date.now());
+        const csvText = await res.text();
+        const parsed = parseCSV(csvText);
+        if (parsed.length > 0) {
+          allNames = parsed;
+          syncEl.textContent = "Đã đồng bộ Google Sheets";
+        } else {
+          allNames = [...SAMPLE_NAMES];
+          syncEl.textContent = "Sheet trống — dùng dữ liệu mẫu";
+        }
+      } catch (err) {
+        allNames = [...SAMPLE_NAMES];
+        syncEl.textContent = "Không tải được Sheet — dùng dữ liệu mẫu";
+      }
+      render();
+    }
+
+    function escapeRegex(str) {
+      return str.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+
+    function highlightText(text, query) {
+      if (!query.trim() || !text) return text;
+      const regex = new RegExp(`(${escapeRegex(query.trim())})`, "gi");
+      return text.replace(regex, "<mark>$1</mark>");
+    }
+
+    function normalize(str) {
+      return (str || "").toString().trim().toLowerCase();
+    }
+
+    function getFilteredNames() {
+      const q = normalize(state.search);
+      return allNames.filter(item => {
+        const matchSearch =
+          !q ||
+          normalize(item.name).includes(q) ||
+          normalize(item.hanzi).includes(q) ||
+          normalize(item.meaning).includes(q);
+        const matchType =
+          state.type === "Tất cả" || normalize(item.type) === normalize(state.type);
+        const matchLength =
+          state.length === "Tất cả" || normalize(item.length) === normalize(state.length);
+        const matchStatus =
+          state.status === "Tất cả" || normalize(item.status) === normalize(state.status);
+        return matchSearch && matchType && matchLength && matchStatus;
+      });
+    }
+
+    function renderAutoSuggest() {
+      const suggestBox = document.getElementById("autoSuggest");
+      const q = normalize(state.search);
+      if (!q) {
+        suggestBox.innerHTML = `<span>Gợi ý nhanh:</span> <button type="button" class="chip-suggest" data-suggest="Mai">Mai</button> <button type="button" class="chip-suggest" data-suggest="Hoài">Hoài</button> <button type="button" class="chip-suggest" data-suggest="Tuyết">Tuyết</button>`;
+        return;
+      }
+
+      const matches = allNames
+        .filter(item => normalize(item.name).includes(q))
+        .slice(0, 5);
+
+      if (matches.length === 0) {
+        suggestBox.innerHTML = `<span>Không có gợi ý khớp "${state.search}"</span>`;
+        return;
+      }
+
+      suggestBox.innerHTML =
+        `<span>Đề xuất (${matches.length}):</span>` +
+        matches
+          .map(m => `<button type="button" class="chip-suggest" data-exact="${m.name}">${m.name}</button>`)
+          .join("");
+    }
+
+    function render() {
+      document.getElementById("totalCounter").textContent = `${allNames.length} danh tự trong kho`;
+      renderAutoSuggest();
+
+      const filtered = getFilteredNames();
+      const listEl = document.getElementById("nameList");
+      const countEl = document.getElementById("resultCount");
+      const activeFiltersEl = document.getElementById("activeFiltersText");
+
+      countEl.textContent = `Tìm thấy ${filtered.length} danh tự`;
+
+      const activeParts = [];
+      if (state.type !== "Tất cả") activeParts.push(state.type);
+      if (state.length !== "Tất cả") activeParts.push(state.length);
+      if (state.status !== "Tất cả") activeParts.push(state.status);
+      activeFiltersEl.textContent = activeParts.length ? `Đang lọc: ${activeParts.join(" · ")}` : "";
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `
+          <div class="empty-state">
+            Chưa tìm thấy danh tự phù hợp với từ khóa hoặc bộ lọc hiện tại.
+          </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered
+        .map(item => {
+          const isTaken = normalize(item.status).includes("đã");
+          const badgeClass = isTaken ? "status-taken" : "status-free";
+          const badgeLabel = isTaken ? "Đã có chủ" : "Chưa có chủ";
+          return `
+            <article class="name-card">
+              <div class="name-top">
+                <div class="name-title-group">
+                  <span class="name-vi">${highlightText(item.name, state.search)}</span>
+                  ${item.hanzi ? `<span class="name-han">${highlightText(item.hanzi, state.search)}</span>` : ""}
+                </div>
+                <span class="status-badge ${badgeClass}">${badgeLabel}</span>
+              </div>
+              <div class="meta-tags">
+                ${item.type ? `<span class="meta-tag">${item.type}</span>` : ""}
+                ${item.length ? `<span class="meta-tag">${item.length}</span>` : ""}
+              </div>
+              <p class="meaning-text">${highlightText(item.meaning, state.search)}</p>
+              <div class="card-actions">
+                <button class="copy-btn" type="button" data-copy="${item.name}${item.hanzi ? " (" + item.hanzi + ")" : ""}">
+                  Sao chép tên
+                </button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    const searchInput = document.getElementById("searchInput");
+    const clearSearchBtn = document.getElementById("clearSearchBtn");
+
+    searchInput.addEventListener("input", e => {
+      state.search = e.target.value;
+      clearSearchBtn.classList.toggle("visible", state.search.length > 0);
+      render();
+    });
+
+    clearSearchBtn.addEventListener("click", () => {
+      state.search = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      render();
+    });
+
+    document.getElementById("autoSuggest").addEventListener("click", e => {
+      const suggestWord = e.target.getAttribute("data-suggest");
+      const exactName = e.target.getAttribute("data-exact");
+      const chosen = exactName || suggestWord;
+      if (chosen) {
+        state.search = chosen;
+        searchInput.value = chosen;
+        clearSearchBtn.classList.add("visible");
+        render();
+      }
+    });
+
+    function bindPills(containerId, stateKey, attrName) {
+      const container = document.getElementById(containerId);
+      container.addEventListener("click", e => {
+        const btn = e.target.closest(".pill");
+        if (!btn) return;
+        state[stateKey] = btn.getAttribute(attrName);
+        container.querySelectorAll(".pill").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        render();
+      });
+    }
+
+    bindPills("typePills", "type", "data-type");
+    bindPills("lengthPills", "length", "data-length");
+    bindPills("statusPills", "status", "data-status");
+
+    document.getElementById("nameList").addEventListener("click", e => {
+      const btn = e.target.closest(".copy-btn");
+      if (!btn) return;
+      const textToCopy = btn.getAttribute("data-copy");
+      navigator.clipboard?.writeText(textToCopy);
+      const oldText = btn.textContent;
+      btn.textContent = "Đã sao chép";
+      setTimeout(() => {
+        btn.textContent = oldText;
+      }, 1200);
+    });
+
+    document.getElementById("resetAllBtn").addEventListener("click", () => {
+      state.search = "";
+      state.type = "Tất cả";
+      state.length = "Tất cả";
+      state.status = "Tất cả";
+      searchInput.value = "";
+      clearSearchBtn.classList.remove("visible");
+      document.querySelectorAll(".pills").forEach(group => {
+        group.querySelectorAll(".pill").forEach((p, idx) => {
+          p.classList.toggle("active", idx === 0);
+        });
+      });
+      render();
+    });
+
+    loadData();
+  </script>
+</body>
+</html>
