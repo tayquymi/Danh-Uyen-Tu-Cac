@@ -3,25 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danh tự có ý, mỹ tự có hồn</title>
+  <title>Thư Các Danh Tự — Danh tự có ý, mỹ tự có hồn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Serif+SC:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-outer: #1d1714;
-      --bg-paper: #f7f2e7;
-      --bg-card: #efe7d6;
-      --bg-card-hover: #e7dcc5;
-      --ink-dark: #261d17;
-      --ink-muted: #66584b;
-      --accent-wood: #5a3825;
-      --accent-gold: #9c7244;
-      --status-free-bg: #e3ece2;
-      --status-free-text: #2f5d34;
-      --status-taken-bg: #f3e1df;
-      --status-taken-text: #8c2727;
-      --border-subtle: rgba(90, 56, 37, 0.16);
+      /* Bảng màu Hồng - Trắng - Xanh Dương Cổ Trang */
+      --bg-sky-deep: #1e3246;
+      --bg-silk: #fffcfd;
+      --bg-paper: #fdf6f8;
+      --bg-card: #ffffff;
+      
+      --pink-soft: #fce8ee;
+      --pink-blossom: #f4b8c8;
+      --pink-accent: #d46a84;
+      --pink-deep: #9e3d56;
+      
+      --blue-mist: #eaf3fa;
+      --blue-celadon: #7aa7c7;
+      --blue-royal: #2c5270;
+      --blue-ink: #1e3548;
+      
+      --ink-dark: #253342;
+      --ink-muted: #5a6d7e;
+      --gold-trim: #c5a065;
+      
+      --status-free-bg: #e6f4f1;
+      --status-free-text: #22665b;
+      --status-taken-bg: #fce6ea;
+      --status-taken-text: #a3384d;
     }
 
     * {
@@ -31,133 +42,256 @@
     }
 
     body {
-      background-color: var(--bg-outer);
+      background: radial-gradient(circle at top, #2c4a66 0%, #172636 100%);
       color: var(--ink-dark);
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      line-height: 1.6;
-      padding: 20px 14px 48px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 17px;
+      line-height: 1.65;
+      padding: 24px 12px 56px;
       display: flex;
       justify-content: center;
+      min-height: 100vh;
     }
 
+    /* Khung chính giả lập dải lụa cổ trang */
     .app-shell {
+      position: relative;
       width: 100%;
       max-width: 680px;
-      background-color: var(--bg-paper);
-      border-radius: 26px;
+      background: linear-gradient(180deg, #fffdfd 0%, #fdf5f8 45%, #f3f8fc 100%);
+      border-radius: 22px;
       overflow: hidden;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
-      border: 1px solid rgba(255, 248, 235, 0.12);
+      box-shadow:
+        0 25px 65px rgba(12, 24, 38, 0.55),
+        inset 0 0 0 2px #ffffff,
+        inset 0 0 0 5px rgba(122, 167, 199, 0.35);
     }
 
-    .hero {
+    /* Họa tiết trang trí nền SVG (Hoa đào, chim yến, hồ điệp) */
+    .decor-top-right {
+      position: absolute;
+      top: -8px;
+      right: -10px;
+      width: 240px;
+      height: 220px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.92;
+    }
+
+    .decor-bottom-left {
+      position: absolute;
+      bottom: 10px;
+      left: -10px;
+      width: 210px;
+      height: 180px;
+      pointer-events: none;
+      z-index: 1;
+      opacity: 0.85;
+    }
+
+    /* KHUNG CUỐN THƯ (Tương tự ảnh 3 với tone Hồng - Trắng - Xanh) */
+    .scroll-wrapper {
       position: relative;
-      background:
-        linear-gradient(180deg, rgba(24, 17, 13, 0.35) 0%, rgba(24, 17, 13, 0.88) 100%),
-        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
-      padding: 36px 24px 30px;
-      color: #fbf7ef;
+      padding: 26px 20px 10px;
+      z-index: 3;
     }
 
+    .scroll-frame {
+      position: relative;
+      background: linear-gradient(135deg, #ffffff 0%, #fff4f7 55%, #eef6fc 100%);
+      border-top: 3px solid var(--blue-celadon);
+      border-bottom: 3px solid var(--blue-celadon);
+      margin: 0 14px;
+      padding: 26px 22px 24px;
+      text-align: center;
+      box-shadow:
+        0 10px 28px rgba(44, 82, 112, 0.12),
+        inset 0 0 24px rgba(244, 184, 200, 0.25);
+    }
+
+    /* Viền chỉ đôi cổ điển bên trong cuốn thư */
+    .scroll-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(212, 106, 132, 0.35);
+      pointer-events: none;
+    }
+
+    /* Hai trục cuốn thư hai bên */
+    .scroll-roller {
+      position: absolute;
+      top: -8px;
+      bottom: -8px;
+      width: 18px;
+      background: linear-gradient(90deg, #2c5270 0%, #8cb8d8 45%, #2c5270 100%);
+      border-radius: 6px;
+      box-shadow: 0 4px 12px rgba(23, 38, 54, 0.35);
+      z-index: 4;
+    }
+
+    .scroll-roller.left {
+      left: -15px;
+    }
+
+    .scroll-roller.right {
+      right: -15px;
+    }
+
+    /* Núm gỗ/ngọc trên và dưới trục cuốn thư */
+    .scroll-roller::before,
+    .scroll-roller::after {
+      content: "";
+      position: absolute;
+      left: 3px;
+      width: 12px;
+      height: 10px;
+      background: linear-gradient(90deg, #b86b82, #f5c6d3, #b86b82);
+      border: 1px solid #8c4559;
+    }
+
+    .scroll-roller::before {
+      top: -10px;
+      border-radius: 4px 4px 0 0;
+    }
+
+    .scroll-roller::after {
+      bottom: -10px;
+      border-radius: 0 0 4px 4px;
+    }
+
+    /* Nhãn "Thư Các Danh Tự" */
     .hero-badge {
       display: inline-block;
-      font-size: 11px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.82rem;
+      font-weight: 700;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      padding: 5px 12px;
+      color: var(--blue-royal);
+      padding: 5px 18px;
       border-radius: 999px;
-      background: rgba(251, 247, 239, 0.14);
-      border: 1px solid rgba(251, 247, 239, 0.25);
-      margin-bottom: 18px;
-      backdrop-filter: blur(6px);
+      background: linear-gradient(90deg, var(--blue-mist), #ffffff, var(--pink-soft));
+      border: 1px solid var(--blue-celadon);
+      box-shadow: 0 2px 8px rgba(44, 82, 112, 0.08);
+      margin-bottom: 14px;
     }
 
-    .hero h1 {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: clamp(2rem, 6vw, 2.75rem);
+    .scroll-frame h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.85rem, 5.5vw, 2.5rem);
       font-weight: 700;
-      line-height: 1.15;
-      margin-bottom: 10px;
+      line-height: 1.22;
+      color: var(--blue-ink);
+      margin-bottom: 8px;
+      text-shadow: 0 1px 0 #ffffff;
     }
 
-    .hero p {
-      font-size: 0.95rem;
-      color: rgba(251, 247, 239, 0.85);
-      max-width: 520px;
+    .scroll-frame p {
+      font-size: 1.05rem;
+      font-style: italic;
+      color: var(--pink-deep);
+      max-width: 480px;
+      margin: 0 auto;
     }
 
     .hero-meta {
-      margin-top: 18px;
+      margin-top: 16px;
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
       align-items: center;
-      font-size: 12px;
-      color: #e8d5b7;
+      font-size: 0.85rem;
+      color: var(--blue-royal);
     }
 
     .sync-pill {
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(232, 213, 183, 0.28);
-      padding: 5px 11px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(122, 167, 199, 0.5);
+      padding: 3px 12px;
       border-radius: 999px;
+      font-weight: 600;
     }
 
     .content {
-      padding: 24px 22px 28px;
+      position: relative;
+      z-index: 3;
+      padding: 16px 20px 32px;
     }
 
     .section-heading {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
+      align-items: center;
       margin-bottom: 14px;
+      padding-bottom: 6px;
+      border-bottom: 1px dashed rgba(122, 167, 199, 0.45);
     }
 
     .section-heading h2 {
-      font-size: 1.15rem;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
       font-weight: 700;
-      color: var(--ink-dark);
+      color: var(--blue-royal);
     }
 
     .reset-link {
-      background: none;
-      border: none;
-      color: var(--accent-wood);
-      font-size: 0.82rem;
-      font-weight: 600;
+      background: #ffffff;
+      border: 1px solid var(--pink-blossom);
+      border-radius: 999px;
+      padding: 4px 12px;
+      color: var(--pink-deep);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
       cursor: pointer;
-      text-decoration: underline;
-      text-underline-offset: 3px;
+      transition: all 0.2s ease;
     }
 
+    .reset-link:hover {
+      background: var(--pink-soft);
+    }
+
+    /* BẢNG TRA CỨU & THẺ BÀI CỔ PHONG (Tương tự ảnh 1) */
     .filter-box {
-      background: #f2ead9;
-      border: 1px solid var(--border-subtle);
-      border-radius: 18px;
-      padding: 16px;
+      position: relative;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(252, 232, 238, 0.45) 100%);
+      border: 1.5px solid var(--blue-celadon);
+      border-radius: 20px;
+      padding: 18px 16px 20px;
       margin-bottom: 22px;
+      box-shadow: 0 8px 24px rgba(44, 82, 112, 0.06);
     }
 
     .search-wrap {
       position: relative;
-      margin-bottom: 14px;
+      margin-bottom: 16px;
     }
 
     .search-input {
       width: 100%;
-      padding: 12px 42px 12px 16px;
-      border-radius: 12px;
-      border: 1px solid rgba(90, 56, 37, 0.25);
-      background: #fffdf9;
-      font-size: 0.95rem;
+      padding: 11px 40px 11px 16px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(122, 167, 199, 0.6);
+      background: #ffffff;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
       color: var(--ink-dark);
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: #8b9aa8;
+      font-style: italic;
     }
 
     .search-input:focus {
-      border-color: var(--accent-wood);
-      box-shadow: 0 0 0 3px rgba(90, 56, 37, 0.1);
+      border-color: var(--pink-accent);
+      box-shadow: 0 0 0 3px rgba(212, 106, 132, 0.14);
     }
 
     .clear-btn {
@@ -165,14 +299,14 @@
       right: 10px;
       top: 50%;
       transform: translateY(-50%);
-      background: #e7dcc5;
-      border: none;
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-blossom);
       width: 24px;
       height: 24px;
       border-radius: 50%;
-      font-size: 13px;
+      font-size: 12px;
       cursor: pointer;
-      color: var(--ink-dark);
+      color: var(--pink-deep);
       display: none;
     }
 
@@ -184,63 +318,106 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 8px;
+      margin-top: 9px;
       align-items: center;
-      font-size: 12px;
+      font-size: 0.9rem;
       color: var(--ink-muted);
     }
 
     .chip-suggest {
-      background: #fffdf9;
-      border: 1px solid var(--border-subtle);
-      padding: 3px 9px;
+      background: #ffffff;
+      border: 1px solid var(--pink-blossom);
+      padding: 2px 10px;
       border-radius: 999px;
-      font-size: 12px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem;
       cursor: pointer;
-      color: var(--accent-wood);
-      font-weight: 600;
+      color: var(--pink-deep);
+      font-weight: 700;
+      transition: all 0.15s;
     }
 
     .chip-suggest:hover {
-      background: var(--bg-card);
+      background: var(--pink-soft);
     }
 
-    .filter-group {
-      margin-top: 12px;
+    /* Ô THẺ TREO CHO THỂ LOẠI - SỐ CHỮ - TRẠNG THÁI (Lấy cảm hứng từ ảnh 1) */
+    .filter-grid {
+      display: grid;
+      gap: 14px;
+    }
+
+    .filter-plaque {
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #f6fafd 100%);
+      border: 1.5px solid var(--blue-celadon);
+      border-radius: 16px;
+      padding: 14px 14px 13px;
+      box-shadow: 0 4px 12px rgba(44, 82, 112, 0.05);
+    }
+
+    /* Viền kép bên trong ô thẻ bài */
+    .filter-plaque::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 1px solid rgba(212, 106, 132, 0.28);
+      border-radius: 12px;
+      pointer-events: none;
     }
 
     .filter-label {
-      font-size: 11px;
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.85rem;
       font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--ink-muted);
-      margin-bottom: 7px;
-      display: block;
+      letter-spacing: 0.06em;
+      color: var(--pink-deep);
+      background: var(--pink-soft);
+      border: 1px solid var(--pink-blossom);
+      padding: 2px 12px;
+      border-radius: 999px;
+      margin-bottom: 10px;
     }
 
     .pills {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 8px;
+      z-index: 1;
     }
 
+    /* Nút thẻ bài cổ trang */
     .pill {
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--border-subtle);
-      background: #fffdf9;
-      color: var(--ink-dark);
-      font-size: 0.82rem;
-      font-weight: 500;
+      position: relative;
+      padding: 6px 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(122, 167, 199, 0.65);
+      background: linear-gradient(180deg, #ffffff 0%, #eef6fc 100%);
+      color: var(--blue-ink);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.98rem;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 5px rgba(44, 82, 112, 0.06);
+    }
+
+    .pill:hover {
+      border-color: var(--pink-accent);
+      background: linear-gradient(180deg, #ffffff 0%, var(--pink-soft) 100%);
+      transform: translateY(-1px);
     }
 
     .pill.active {
-      background: var(--accent-wood);
-      color: #fffaf0;
-      border-color: var(--accent-wood);
+      background: linear-gradient(135deg, #e57a94 0%, #c4536f 100%);
+      color: #ffffff;
+      border-color: #9e3d56;
+      box-shadow: 0 4px 10px rgba(196, 83, 111, 0.28);
     }
 
     .result-bar {
@@ -248,34 +425,51 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
-      font-size: 0.86rem;
-      color: var(--ink-muted);
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--blue-royal);
+      padding: 0 4px;
     }
 
+    /* THẺ HIỂN THỊ DANH TỰ */
     .name-list {
       display: grid;
-      gap: 12px;
+      gap: 16px;
     }
 
     .name-card {
-      background: #fffdf9;
-      border: 1px solid var(--border-subtle);
-      border-radius: 16px;
-      padding: 16px;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      position: relative;
+      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
+      border: 1.5px solid rgba(122, 167, 199, 0.6);
+      border-radius: 18px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 8px 22px rgba(44, 82, 112, 0.07);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .name-card::before {
+      content: "";
+      position: absolute;
+      inset: 5px;
+      border: 1px solid rgba(244, 184, 200, 0.45);
+      border-radius: 13px;
+      pointer-events: none;
     }
 
     .name-card:hover {
-      transform: translateY(-1px);
-      box-shadow: 0 8px 20px rgba(90, 56, 37, 0.08);
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(212, 106, 132, 0.14);
     }
 
     .name-top {
+      position: relative;
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(244, 184, 200, 0.5);
     }
 
     .name-title-group {
@@ -286,24 +480,26 @@
     }
 
     .name-vi {
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-size: 1.55rem;
       font-weight: 700;
-      color: var(--ink-dark);
+      color: var(--blue-ink);
     }
 
     .name-han {
       font-family: 'Noto Serif SC', serif;
-      font-size: 1.15rem;
-      color: var(--accent-gold);
+      font-size: 1.18rem;
+      color: var(--pink-accent);
+      font-weight: 700;
     }
 
     .status-badge {
-      font-size: 0.75rem;
+      font-size: 0.84rem;
       font-weight: 700;
-      padding: 4px 10px;
+      padding: 3px 12px;
       border-radius: 999px;
       white-space: nowrap;
+      border: 1px solid currentColor;
     }
 
     .status-free {
@@ -317,71 +513,105 @@
     }
 
     .meta-tags {
+      position: relative;
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 10px;
-    }
-
-    .meta-tag {
-      font-size: 0.76rem;
-      background: var(--bg-card);
-      color: var(--ink-muted);
-      padding: 3px 9px;
-      border-radius: 8px;
-      font-weight: 600;
-    }
-
-    .meaning-text {
-      font-size: 0.9rem;
-      color: #3b2f27;
+      gap: 7px;
       margin-bottom: 12px;
     }
 
+    .meta-tag {
+      font-size: 0.85rem;
+      background: var(--blue-mist);
+      border: 1px solid rgba(122, 167, 199, 0.45);
+      color: var(--blue-royal);
+      padding: 2px 11px;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+
+    /* PHẦN DỊCH NGHĨA CÁCH DÒNG RÕ RÀNG, DỄ ĐỌC */
+    .meaning-box {
+      position: relative;
+      background: rgba(255, 255, 255, 0.78);
+      border-left: 3px solid var(--pink-blossom);
+      border-radius: 0 10px 10px 0;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 1.04rem;
+      line-height: 1.75;
+      color: #2b3a4a;
+    }
+
+    .meaning-line {
+      margin-bottom: 8px;
+    }
+
+    .meaning-line:last-child {
+      margin-bottom: 0;
+    }
+
+    .meaning-intent {
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(212, 106, 132, 0.35);
+      color: var(--blue-ink);
+      font-style: italic;
+    }
+
     .card-actions {
+      position: relative;
       display: flex;
       justify-content: flex-end;
+      z-index: 1;
     }
 
     .copy-btn {
-      background: var(--bg-card);
-      border: 1px solid var(--border-subtle);
-      color: var(--accent-wood);
-      font-size: 0.8rem;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 9px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--pink-soft) 100%);
+      border: 1px solid var(--pink-blossom);
+      color: var(--pink-deep);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 999px;
       cursor: pointer;
+      transition: all 0.15s;
     }
 
     .copy-btn:hover {
-      background: var(--bg-card-hover);
+      background: var(--pink-accent);
+      color: #ffffff;
     }
 
     mark {
-      background: #f5d88c;
-      color: var(--ink-dark);
-      padding: 0 2px;
-      border-radius: 3px;
+      background: #fbd0dc;
+      color: var(--blue-ink);
+      padding: 0 3px;
+      border-radius: 4px;
     }
 
     .empty-state {
       text-align: center;
       padding: 36px 18px;
-      background: #f2ead9;
+      background: #ffffff;
+      border: 1.5px dashed var(--blue-celadon);
       border-radius: 16px;
       color: var(--ink-muted);
+      font-size: 1.05rem;
     }
 
     .quote-footer {
-      margin-top: 28px;
-      padding: 20px 16px 8px;
-      border-top: 1px solid var(--border-subtle);
+      position: relative;
+      z-index: 3;
+      margin-top: 30px;
+      padding: 20px 16px 6px;
+      border-top: 1px solid rgba(122, 167, 199, 0.4);
       text-align: center;
-      font-family: 'Cormorant Garamond', serif;
+      font-family: 'Playfair Display', serif;
       font-style: italic;
-      font-size: 1.25rem;
-      color: var(--accent-wood);
+      font-size: 1.18rem;
+      color: var(--blue-royal);
     }
 
     @media (max-width: 520px) {
@@ -391,18 +621,98 @@
       .app-shell {
         border-radius: 0;
       }
+      .scroll-wrapper {
+        padding: 18px 10px 8px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <header class="hero">
-      <div class="hero-badge">Thư Các Danh Tự Cổ Phong</div>
-      <h1>Danh tự có ý, mỹ tự có hồn.</h1>
-      <p>Không gian sưu tầm và lưu giữ những danh tự.</p>
-      <div class="hero-meta">
-        <span class="sync-pill" id="syncStatus">Đang dùng dữ liệu mẫu</span>
-        <span id="totalCounter">0 danh tự</span>
+    <!-- Họa tiết SVG góc trên phải: Cành hoa đào hồng, lá xanh, hồ điệp và chim én -->
+    <svg class="decor-top-right" viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cành đào vươn từ góc phải -->
+      <path d="M265 15 C210 35, 165 65, 105 95 C75 110, 48 118, 25 122" stroke="#8a6268" stroke-width="3.2" stroke-linecap="round"/>
+      <path d="M185 52 C162 32, 138 22, 115 18" stroke="#8a6268" stroke-width="2" stroke-linecap="round"/>
+      <path d="M145 75 C135 102, 120 124, 98 140" stroke="#8a6268" stroke-width="2" stroke-linecap="round"/>
+      <!-- Lá cây xanh ngọc & xanh dương nhạt -->
+      <path d="M115 18 C102 10, 92 14, 98 24 C104 28, 112 24, 115 18 Z" fill="#89b8a8"/>
+      <path d="M168 42 C160 28, 148 30, 152 42 C156 48, 164 46, 168 42 Z" fill="#7aa7c7"/>
+      <path d="M98 140 C86 144, 84 154, 95 152 C102 150, 102 144, 98 140 Z" fill="#89b8a8"/>
+      <!-- Bông hoa đào 5 cánh -->
+      <g transform="translate(185, 52)">
+        <circle cx="0" cy="-10" r="7" fill="#f9c8d6"/>
+        <circle cx="9.5" cy="-3" r="7" fill="#f7b7ca"/>
+        <circle cx="6" cy="8" r="7" fill="#f9c8d6"/>
+        <circle cx="-6" cy="8" r="7" fill="#f7b7ca"/>
+        <circle cx="-9.5" cy="-3" r="7" fill="#f9c8d6"/>
+        <circle cx="0" cy="0" r="3.5" fill="#d46a84"/>
+      </g>
+      <g transform="translate(122, 86) scale(0.85)">
+        <circle cx="0" cy="-10" r="7" fill="#fce0e8"/>
+        <circle cx="9.5" cy="-3" r="7" fill="#f7b7ca"/>
+        <circle cx="6" cy="8" r="7" fill="#fce0e8"/>
+        <circle cx="-6" cy="8" r="7" fill="#f7b7ca"/>
+        <circle cx="-9.5" cy="-3" r="7" fill="#fce0e8"/>
+        <circle cx="0" cy="0" r="3.5" fill="#d46a84"/>
+      </g>
+      <g transform="translate(65, 112) scale(0.65)">
+        <circle cx="0" cy="-10" r="7" fill="#f7b7ca"/>
+        <circle cx="9.5" cy="-3" r="7" fill="#fce0e8"/>
+        <circle cx="6" cy="8" r="7" fill="#f7b7ca"/>
+        <circle cx="-6" cy="8" r="7" fill="#fce0e8"/>
+        <circle cx="-9.5" cy="-3" r="7" fill="#f7b7ca"/>
+        <circle cx="0" cy="0" r="3.5" fill="#d46a84"/>
+      </g>
+      <!-- Cánh hoa rơi -->
+      <ellipse cx="75" cy="155" rx="5" ry="2.8" transform="rotate(25 75 155)" fill="#f4b8c8"/>
+      <ellipse cx="145" cy="148" rx="4.5" ry="2.5" transform="rotate(-18 145 148)" fill="#f9c8d6"/>
+      <!-- Chim yến (én) cổ phong -->
+      <g transform="translate(42, 48) rotate(-12)">
+        <path d="M0 10 Q14 2 28 8 Q18 12 12 16 L20 26 L8 18 L-4 24 L4 14 Q-4 12 0 10 Z" fill="#2c5270"/>
+        <path d="M8 11 Q16 8 22 10 Q15 13 10 14 Z" fill="#ffffff"/>
+      </g>
+      <!-- Hồ điệp (bướm) xanh hồng -->
+      <g transform="translate(158, 125) rotate(18)">
+        <path d="M0 0 C-10 -12, -20 -4, -12 6 C-6 10, -2 4, 0 0 Z" fill="#a8d0eb" stroke="#5b8db3" stroke-width="0.8"/>
+        <path d="M0 0 C10 -12, 20 -4, 12 6 C6 10, 2 4, 0 0 Z" fill="#f7b7ca" stroke="#d46a84" stroke-width="0.8"/>
+        <path d="M0 2 C-8 6, -12 14, -4 14 C0 13, 0 6, 0 2 Z" fill="#d7eaf7"/>
+        <path d="M0 2 C8 6, 12 14, 4 14 C0 13, 0 6, 0 2 Z" fill="#fce0e8"/>
+      </g>
+    </svg>
+
+    <!-- Họa tiết SVG góc dưới trái: Cành đào & hồ điệp -->
+    <svg class="decor-bottom-left" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-10 165 C45 145, 95 118, 145 82" stroke="#8a6268" stroke-width="2.8" stroke-linecap="round"/>
+      <path d="M55 135 C75 142, 98 140, 118 132" stroke="#8a6268" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M145 82 C156 72, 166 76, 160 86 C155 90, 148 86, 145 82 Z" fill="#89b8a8"/>
+      <g transform="translate(92, 114) scale(0.8)">
+        <circle cx="0" cy="-10" r="7" fill="#f9c8d6"/>
+        <circle cx="9.5" cy="-3" r="7" fill="#f7b7ca"/>
+        <circle cx="6" cy="8" r="7" fill="#f9c8d6"/>
+        <circle cx="-6" cy="8" r="7" fill="#f7b7ca"/>
+        <circle cx="-9.5" cy="-3" r="7" fill="#f9c8d6"/>
+        <circle cx="0" cy="0" r="3.5" fill="#d46a84"/>
+      </g>
+      <g transform="translate(155, 52) rotate(-20)">
+        <path d="M0 0 C-9 -10, -18 -3, -10 5 C-5 8, -2 3, 0 0 Z" fill="#f7b7ca"/>
+        <path d="M0 0 C9 -10, 18 -3, 10 5 C5 8, 2 3, 0 0 Z" fill="#a8d0eb"/>
+      </g>
+    </svg>
+
+    <!-- PHẦN ĐẦU TRANG DẠNG CUỐN THƯ CỔ TRANG -->
+    <header class="scroll-wrapper">
+      <div class="scroll-frame">
+        <div class="scroll-roller left" aria-hidden="true"></div>
+        <div class="scroll-roller right" aria-hidden="true"></div>
+
+        <div class="hero-badge">Thư Các Danh Tự</div>
+        <h1>Danh tự có ý, mỹ tự có hồn.</h1>
+        <p>Không gian sưu tầm và lưu giữ những danh tự.</p>
+        <div class="hero-meta">
+          <span class="sync-pill" id="syncStatus">Đang dùng dữ liệu mẫu</span>
+          <span id="totalCounter">0 danh tự</span>
+        </div>
       </div>
     </header>
 
@@ -425,34 +735,37 @@
           <div class="suggestions" id="autoSuggest"></div>
         </div>
 
-        <div class="filter-group">
-          <span class="filter-label">Thể loại</span>
-          <div class="pills" id="typePills">
-            <button class="pill active" data-type="Tất cả" type="button">Tất cả</button>
-            <button class="pill" data-type="Nam" type="button">Nam</button>
-            <button class="pill" data-type="Nữ" type="button">Nữ</button>
-            <button class="pill" data-type="Trung tính" type="button">Trung tính</button>
-            <button class="pill" data-type="Đôi nam" type="button">Đôi nam</button>
-            <button class="pill" data-type="Đôi nữ" type="button">Đôi nữ</button>
+        <!-- CÁC Ô THẺ BÀI CỔ TRANG CHO THỂ LOẠI - SỐ CHỮ - TRẠNG THÁI -->
+        <div class="filter-grid">
+          <div class="filter-plaque">
+            <span class="filter-label">✿ Thể loại</span>
+            <div class="pills" id="typePills">
+              <button class="pill active" data-type="Tất cả" type="button">Tất cả</button>
+              <button class="pill" data-type="Nam" type="button">Nam</button>
+              <button class="pill" data-type="Nữ" type="button">Nữ</button>
+              <button class="pill" data-type="Trung tính" type="button">Trung tính</button>
+              <button class="pill" data-type="Đôi nam" type="button">Đôi nam</button>
+              <button class="pill" data-type="Đôi nữ" type="button">Đôi nữ</button>
+            </div>
           </div>
-        </div>
 
-        <div class="filter-group">
-          <span class="filter-label">Số chữ</span>
-          <div class="pills" id="lengthPills">
-            <button class="pill active" data-length="Tất cả" type="button">Tất cả</button>
-            <button class="pill" data-length="2 chữ" type="button">Tên 2 chữ</button>
-            <button class="pill" data-length="3 chữ" type="button">Tên 3 chữ</button>
-            <button class="pill" data-length="4 chữ" type="button">Tên 4 chữ</button>
+          <div class="filter-plaque">
+            <span class="filter-label">✿ Số chữ</span>
+            <div class="pills" id="lengthPills">
+              <button class="pill active" data-length="Tất cả" type="button">Tất cả</button>
+              <button class="pill" data-length="2 chữ" type="button">Tên 2 chữ</button>
+              <button class="pill" data-length="3 chữ" type="button">Tên 3 chữ</button>
+              <button class="pill" data-length="4 chữ" type="button">Tên 4 chữ</button>
+            </div>
           </div>
-        </div>
 
-        <div class="filter-group">
-          <span class="filter-label">Trạng thái</span>
-          <div class="pills" id="statusPills">
-            <button class="pill active" data-status="Tất cả" type="button">Tất cả</button>
-            <button class="pill" data-status="Còn trống" type="button">Chưa có chủ</button>
-            <button class="pill" data-status="Đã có chủ" type="button">Đã có chủ</button>
+          <div class="filter-plaque">
+            <span class="filter-label">✿ Trạng thái</span>
+            <div class="pills" id="statusPills">
+              <button class="pill active" data-status="Tất cả" type="button">Tất cả</button>
+              <button class="pill" data-status="Còn trống" type="button">Chưa có chủ</button>
+              <button class="pill" data-status="Đã có chủ" type="button">Đã có chủ</button>
+            </div>
           </div>
         </div>
       </section>
@@ -471,7 +784,6 @@
   </div>
 
   <script>
-    // 
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRtN3-EGIq0a7FdWulv_6GW3jAF3BQaicxqOVmEPkae9sP5wf0HMQTyBP1MSRTYntQ1rSLvtcSmUoXB/pub?gid=0&single=true&output=csv";
 
     const SAMPLE_NAMES = [
@@ -486,6 +798,15 @@
       },
       {
         id: 2,
+        name: "Trậm Đào",
+        hanzi: "鸩桃",
+        type: "Nữ",
+        length: "2 chữ",
+        status: "Còn trống",
+        meaning: "Trậm - 鸩: chim trấm (giống chim có chất độc nói trong truyền thuyết, dùng lông của nó ngâm rượu, uống vào là chết ngay) Đào - 桃: hoa đào ↳➤ “ Giấu mình sau vẻ đẹp của hoa đào, dùng lời lẽ ngọt ngào để mê hoặc người uống rượu độc. ” — dụng ý: \"Giấu mình sau vẻ đẹp của hoa đào, dùng lời lẽ ngọt ngào để mê hoặc người uống rượu độc\" là muốn ám chỉ việc che đậy ý đồ xấu bằng vẻ bề ngoài hấp dẫn và lời nói ngọt ngào, nhằm lừa gạt và gây hại cho người khác."
+      },
+      {
+        id: 3,
         name: "Bùi Cảnh Hành & Thẩm Yến Sơ",
         hanzi: "裴景行 · 沈宴初",
         type: "Đôi nam",
@@ -494,22 +815,13 @@
         meaning: "Cặp danh tự nam phong nhã, một người quang minh lỗi lạc, một người ôn nhuận như ngọc."
       },
       {
-        id: 3,
+        id: 4,
         name: "Tuyết Mai & Vãn Tây Mi",
         hanzi: "雪梅 · 晚西眉",
         type: "Đôi nữ",
         length: "3 chữ",
         status: "Còn trống",
         meaning: "Cặp danh tự nữ thanh nhã, mang sắc thái băng thanh ngọc khiết và dịu dàng cổ điển."
-      },
-      {
-        id: 4,
-        name: "Tạ Vân Khê",
-        hanzi: "谢云溪",
-        type: "Trung tính",
-        length: "3 chữ",
-        status: "Còn trống",
-        meaning: "Mây nhẹ trôi bên dòng suối nhỏ, gợi cảm giác tiêu dao, tự tại."
       }
     ];
 
@@ -610,6 +922,37 @@
       return text.replace(regex, "<mark>$1</mark>");
     }
 
+    /* Hàm tự động định dạng & cách dòng cho phần dịch nghĩa dễ đọc hơn */
+    function formatMeaning(rawText, query) {
+      if (!rawText) return "";
+
+      // Tách phần "Dụng ý" riêng nếu có
+      const intentSplit = rawText.split(/\s*(?:—|--|-)\s*(?=dụng ý\s*:)/i);
+      const mainPart = intentSplit[0] || "";
+      const intentPart = intentSplit.slice(1).join(" — ");
+
+      // Tự động xuống dòng trước các cụm giải thích chữ Hán (ví dụ: "Đào - 桃:" hoặc "Hoài (怀):") hoặc dấu mũi tên "↳➤"
+      let formattedMain = mainPart
+        .replace(/\r?\n+/g, "\n")
+        .replace(/\s+(?=[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹ][a-zàáâãèéêìíòóôõùúăđĩũơưạ-ỹ]+\s*(?:-\s*[\u4e00-\u9fa5]+|\([\u4e00-\u9fa5]+\))\s*:)/g, "\n")
+        .replace(/\s*(↳➤|➔|➜|➤)\s*/g, "\n$1 ");
+
+      const lines = formattedMain
+        .split("\n")
+        .map(line => line.trim())
+        .filter(Boolean);
+
+      let html = lines
+        .map(line => `<p class="meaning-line">${highlightText(line, query)}</p>`)
+        .join("");
+
+      if (intentPart) {
+        html += `<p class="meaning-line meaning-intent">— ${highlightText(intentPart.trim(), query)}</p>`;
+      }
+
+      return html;
+    }
+
     function normalize(str) {
       return (str || "").toString().trim().toLowerCase();
     }
@@ -627,7 +970,9 @@
         const matchLength =
           state.length === "Tất cả" || normalize(item.length) === normalize(state.length);
         const matchStatus =
-          state.status === "Tất cả" || normalize(item.status) === normalize(state.status);
+          state.status === "Tất cả" ||
+          (state.status === "Còn trống" && !normalize(item.status).includes("đã")) ||
+          (state.status === "Đã có chủ" && normalize(item.status).includes("đã"));
         return matchSearch && matchType && matchLength && matchStatus;
       });
     }
@@ -636,7 +981,7 @@
       const suggestBox = document.getElementById("autoSuggest");
       const q = normalize(state.search);
       if (!q) {
-        suggestBox.innerHTML = `<span>Gợi ý nhanh:</span> <button type="button" class="chip-suggest" data-suggest="Mai">Mai</button> <button type="button" class="chip-suggest" data-suggest="Hoài">Hoài</button> <button type="button" class="chip-suggest" data-suggest="Tuyết">Tuyết</button>`;
+        suggestBox.innerHTML = `<span>Gợi ý nhanh:</span> <button type="button" class="chip-suggest" data-suggest="Mai">Mai</button> <button type="button" class="chip-suggest" data-suggest="Hoài">Hoài</button> <button type="button" class="chip-suggest" data-suggest="Đào">Đào</button>`;
         return;
       }
 
@@ -699,10 +1044,10 @@
                 ${item.type ? `<span class="meta-tag">${item.type}</span>` : ""}
                 ${item.length ? `<span class="meta-tag">${item.length}</span>` : ""}
               </div>
-              <p class="meaning-text">${highlightText(item.meaning, state.search)}</p>
+              <div class="meaning-box">${formatMeaning(item.meaning, state.search)}</div>
               <div class="card-actions">
                 <button class="copy-btn" type="button" data-copy="${item.name}${item.hanzi ? " (" + item.hanzi + ")" : ""}">
-                  Sao chép tên
+                  Sao chép danh tự
                 </button>
               </div>
             </article>
@@ -761,7 +1106,7 @@
       const textToCopy = btn.getAttribute("data-copy");
       navigator.clipboard?.writeText(textToCopy);
       const oldText = btn.textContent;
-      btn.textContent = "Đã sao chép";
+      btn.textContent = "Đã sao chép ✓";
       setTimeout(() => {
         btn.textContent = oldText;
       }, 1200);
