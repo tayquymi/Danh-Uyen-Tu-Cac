@@ -9,26 +9,18 @@
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Serif+SC:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
   <style>
     :root {
-      /* Bảng màu Hồng - Trắng - Xanh Dương Cổ Trang */
-      --bg-sky-deep: #1e3246;
       --bg-silk: #fffcfd;
       --bg-paper: #fdf6f8;
-      --bg-card: #ffffff;
-      
       --pink-soft: #fce8ee;
       --pink-blossom: #f4b8c8;
       --pink-accent: #d46a84;
       --pink-deep: #9e3d56;
-      
       --blue-mist: #eaf3fa;
       --blue-celadon: #7aa7c7;
       --blue-royal: #2c5270;
       --blue-ink: #1e3548;
-      
       --ink-dark: #253342;
       --ink-muted: #5a6d7e;
-      --gold-trim: #c5a065;
-      
       --status-free-bg: #e6f4f1;
       --status-free-text: #22665b;
       --status-taken-bg: #fce6ea;
@@ -53,7 +45,6 @@
       min-height: 100vh;
     }
 
-    /* Khung chính giả lập dải lụa cổ trang */
     .app-shell {
       position: relative;
       width: 100%;
@@ -67,7 +58,6 @@
         inset 0 0 0 5px rgba(122, 167, 199, 0.35);
     }
 
-    /* Họa tiết trang trí nền SVG (Hoa đào, chim yến, hồ điệp) */
     .decor-top-right {
       position: absolute;
       top: -8px;
@@ -90,7 +80,6 @@
       opacity: 0.85;
     }
 
-    /* KHUNG CUỐN THƯ (Tương tự ảnh 3 với tone Hồng - Trắng - Xanh) */
     .scroll-wrapper {
       position: relative;
       padding: 26px 20px 10px;
@@ -110,7 +99,6 @@
         inset 0 0 24px rgba(244, 184, 200, 0.25);
     }
 
-    /* Viền chỉ đôi cổ điển bên trong cuốn thư */
     .scroll-frame::before {
       content: "";
       position: absolute;
@@ -119,7 +107,6 @@
       pointer-events: none;
     }
 
-    /* Hai trục cuốn thư hai bên */
     .scroll-roller {
       position: absolute;
       top: -8px;
@@ -139,7 +126,6 @@
       right: -15px;
     }
 
-    /* Núm gỗ/ngọc trên và dưới trục cuốn thư */
     .scroll-roller::before,
     .scroll-roller::after {
       content: "";
@@ -161,7 +147,6 @@
       border-radius: 0 0 4px 4px;
     }
 
-    /* Nhãn "Thư Các Danh Tự" */
     .hero-badge {
       display: inline-block;
       font-family: 'Playfair Display', serif;
@@ -254,7 +239,6 @@
       background: var(--pink-soft);
     }
 
-    /* BẢNG TRA CỨU & THẺ BÀI CỔ PHONG (Tương tự ảnh 1) */
     .filter-box {
       position: relative;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(252, 232, 238, 0.45) 100%);
@@ -341,7 +325,6 @@
       background: var(--pink-soft);
     }
 
-    /* Ô THẺ TREO CHO THỂ LOẠI - SỐ CHỮ - TRẠNG THÁI (Lấy cảm hứng từ ảnh 1) */
     .filter-grid {
       display: grid;
       gap: 14px;
@@ -356,7 +339,6 @@
       box-shadow: 0 4px 12px rgba(44, 82, 112, 0.05);
     }
 
-    /* Viền kép bên trong ô thẻ bài */
     .filter-plaque::before {
       content: "";
       position: absolute;
@@ -391,7 +373,6 @@
       z-index: 1;
     }
 
-    /* Nút thẻ bài cổ trang */
     .pill {
       position: relative;
       padding: 6px 14px;
@@ -431,7 +412,6 @@
       padding: 0 4px;
     }
 
-    /* THẺ HIỂN THỊ DANH TỰ */
     .name-list {
       display: grid;
       gap: 16px;
@@ -517,7 +497,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 7px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
     .meta-tag {
@@ -530,7 +510,21 @@
       font-weight: 700;
     }
 
-    /* PHẦN DỊCH NGHĨA CÁCH DÒNG RÕ RÀNG, DỄ ĐỌC */
+    .gift-note {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 12px;
+      padding: 4px 12px;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #fff0f4 0%, #f2f8fd 100%);
+      border: 1px solid rgba(212, 106, 132, 0.4);
+      color: var(--pink-deep);
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
     .meaning-box {
       position: relative;
       background: rgba(255, 255, 255, 0.78);
@@ -629,17 +623,13 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Họa tiết SVG góc trên phải: Cành hoa đào hồng, lá xanh, hồ điệp và chim én -->
     <svg class="decor-top-right" viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <!-- Cành đào vươn từ góc phải -->
       <path d="M265 15 C210 35, 165 65, 105 95 C75 110, 48 118, 25 122" stroke="#8a6268" stroke-width="3.2" stroke-linecap="round"/>
       <path d="M185 52 C162 32, 138 22, 115 18" stroke="#8a6268" stroke-width="2" stroke-linecap="round"/>
       <path d="M145 75 C135 102, 120 124, 98 140" stroke="#8a6268" stroke-width="2" stroke-linecap="round"/>
-      <!-- Lá cây xanh ngọc & xanh dương nhạt -->
       <path d="M115 18 C102 10, 92 14, 98 24 C104 28, 112 24, 115 18 Z" fill="#89b8a8"/>
       <path d="M168 42 C160 28, 148 30, 152 42 C156 48, 164 46, 168 42 Z" fill="#7aa7c7"/>
       <path d="M98 140 C86 144, 84 154, 95 152 C102 150, 102 144, 98 140 Z" fill="#89b8a8"/>
-      <!-- Bông hoa đào 5 cánh -->
       <g transform="translate(185, 52)">
         <circle cx="0" cy="-10" r="7" fill="#f9c8d6"/>
         <circle cx="9.5" cy="-3" r="7" fill="#f7b7ca"/>
@@ -664,15 +654,12 @@
         <circle cx="-9.5" cy="-3" r="7" fill="#f7b7ca"/>
         <circle cx="0" cy="0" r="3.5" fill="#d46a84"/>
       </g>
-      <!-- Cánh hoa rơi -->
       <ellipse cx="75" cy="155" rx="5" ry="2.8" transform="rotate(25 75 155)" fill="#f4b8c8"/>
       <ellipse cx="145" cy="148" rx="4.5" ry="2.5" transform="rotate(-18 145 148)" fill="#f9c8d6"/>
-      <!-- Chim yến (én) cổ phong -->
       <g transform="translate(42, 48) rotate(-12)">
         <path d="M0 10 Q14 2 28 8 Q18 12 12 16 L20 26 L8 18 L-4 24 L4 14 Q-4 12 0 10 Z" fill="#2c5270"/>
         <path d="M8 11 Q16 8 22 10 Q15 13 10 14 Z" fill="#ffffff"/>
       </g>
-      <!-- Hồ điệp (bướm) xanh hồng -->
       <g transform="translate(158, 125) rotate(18)">
         <path d="M0 0 C-10 -12, -20 -4, -12 6 C-6 10, -2 4, 0 0 Z" fill="#a8d0eb" stroke="#5b8db3" stroke-width="0.8"/>
         <path d="M0 0 C10 -12, 20 -4, 12 6 C6 10, 2 4, 0 0 Z" fill="#f7b7ca" stroke="#d46a84" stroke-width="0.8"/>
@@ -681,7 +668,6 @@
       </g>
     </svg>
 
-    <!-- Họa tiết SVG góc dưới trái: Cành đào & hồ điệp -->
     <svg class="decor-bottom-left" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M-10 165 C45 145, 95 118, 145 82" stroke="#8a6268" stroke-width="2.8" stroke-linecap="round"/>
       <path d="M55 135 C75 142, 98 140, 118 132" stroke="#8a6268" stroke-width="1.8" stroke-linecap="round"/>
@@ -700,7 +686,6 @@
       </g>
     </svg>
 
-    <!-- PHẦN ĐẦU TRANG DẠNG CUỐN THƯ CỔ TRANG -->
     <header class="scroll-wrapper">
       <div class="scroll-frame">
         <div class="scroll-roller left" aria-hidden="true"></div>
@@ -735,7 +720,6 @@
           <div class="suggestions" id="autoSuggest"></div>
         </div>
 
-        <!-- CÁC Ô THẺ BÀI CỔ TRANG CHO THỂ LOẠI - SỐ CHỮ - TRẠNG THÁI -->
         <div class="filter-grid">
           <div class="filter-plaque">
             <span class="filter-label">✿ Thể loại</span>
@@ -793,35 +777,29 @@
         hanzi: "皓怀",
         type: "Nữ",
         length: "2 chữ",
-        status: "chưa chủ",
-        meaning: "Cảo (皓): trắng, sáng, trong sáng, tinh khiết. Hoài (怀): hoài bão, tấm lòng, tâm hồn. — Dụng ý: gợi hình ảnh người có tâm hồn thanh khiết và hoài bão tốt đẹp."
+        status: "Chưa chủ",
+        note: "",
+        meaning: "Cảo - 皓: Nghĩa là trắng, sáng, trong sáng. Hoài - 怀: Nghĩa là hoài bão, lòng dạ, tâm hồn. — dụng ý: Tên này gợi lên hình ảnh một người có tâm hồn thanh khiết và hoài bão tốt đẹp."
       },
       {
         id: 2,
-        name: "Trậm Đào",
-        hanzi: "鸩桃",
-        type: "Nữ",
-        length: "2 chữ",
-        status: "Còn trống",
-        meaning: "Trậm - 鸩: chim trấm (giống chim có chất độc nói trong truyền thuyết, dùng lông của nó ngâm rượu, uống vào là chết ngay) Đào - 桃: hoa đào ↳➤ “ Giấu mình sau vẻ đẹp của hoa đào, dùng lời lẽ ngọt ngào để mê hoặc người uống rượu độc. ” — dụng ý: \"Giấu mình sau vẻ đẹp của hoa đào, dùng lời lẽ ngọt ngào để mê hoặc người uống rượu độc\" là muốn ám chỉ việc che đậy ý đồ xấu bằng vẻ bề ngoài hấp dẫn và lời nói ngọt ngào, nhằm lừa gạt và gây hại cho người khác."
+        name: "Tiếp Đế Anh",
+        hanzi: "接缔瑛",
+        type: "Trung tính",
+        length: "3 chữ",
+        status: "Chưa chủ",
+        note: "",
+        meaning: "Tiếp - 接: Tiếp nối, kế thừa, đón nhận. Đế - 缔: Kết nối, kết thành, gây dựng nền. Anh - 瑛: Ngọc quý, ánh sáng trong trẻo của ngọc. — dụng ý: Tên gọi gửi gắm dụng ý về một người biết tiếp nối những giá trị tốt đẹp."
       },
       {
         id: 3,
-        name: "Bùi Cảnh Hành & Thẩm Yến Sơ",
-        hanzi: "裴景行 · 沈宴初",
-        type: "Đôi nam",
+        name: "Tạ Vân Khê",
+        hanzi: "谢云溪",
+        type: "Trung tính",
         length: "3 chữ",
-        status: "Còn trống",
-        meaning: "Cặp danh tự nam phong nhã, một người quang minh lỗi lạc, một người ôn nhuận như ngọc."
-      },
-      {
-        id: 4,
-        name: "Tuyết Mai & Vãn Tây Mi",
-        hanzi: "雪梅 · 晚西眉",
-        type: "Đôi nữ",
-        length: "3 chữ",
-        status: "Còn trống",
-        meaning: "Cặp danh tự nữ thanh nhã, mang sắc thái băng thanh ngọc khiết và dịu dàng cổ điển."
+        status: "Đã có chủ",
+        note: "Ngân",
+        meaning: "Vân - 云: Mây nhẹ. Khê - 溪: Dòng suối nhỏ. — dụng ý: Gợi vẻ tiêu dao, tự tại giữa thiên nhiên."
       }
     ];
 
@@ -878,7 +856,8 @@
           hanzi: obj.hanzi || "",
           type: obj.type || obj.gender || "Trung tính",
           length: obj.length || "3 chữ",
-          status: obj.status || "Còn trống",
+          status: obj.status || "Chưa chủ",
+          note: obj.note || "",
           meaning: obj.meaning || ""
         };
       }).filter(item => item.name);
@@ -922,16 +901,13 @@
       return text.replace(regex, "<mark>$1</mark>");
     }
 
-    /* Hàm tự động định dạng & cách dòng cho phần dịch nghĩa dễ đọc hơn */
     function formatMeaning(rawText, query) {
       if (!rawText) return "";
 
-      // Tách phần "Dụng ý" riêng nếu có
       const intentSplit = rawText.split(/\s*(?:—|--|-)\s*(?=dụng ý\s*:)/i);
       const mainPart = intentSplit[0] || "";
       const intentPart = intentSplit.slice(1).join(" — ");
 
-      // Tự động xuống dòng trước các cụm giải thích chữ Hán (ví dụ: "Đào - 桃:" hoặc "Hoài (怀):") hoặc dấu mũi tên "↳➤"
       let formattedMain = mainPart
         .replace(/\r?\n+/g, "\n")
         .replace(/\s+(?=[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹ][a-zàáâãèéêìíòóôõùúăđĩũơưạ-ỹ]+\s*(?:-\s*[\u4e00-\u9fa5]+|\([\u4e00-\u9fa5]+\))\s*:)/g, "\n")
@@ -957,6 +933,30 @@
       return (str || "").toString().trim().toLowerCase();
     }
 
+    function isItemTaken(item) {
+      const st = normalize(item.status);
+      const nt = normalize(item.note);
+      return st.includes("đã") || st.includes("tặng") || nt.includes("đã tặng");
+    }
+
+    function buildGiftNoteText(item) {
+      const rawNote = (item.note || "").trim();
+      if (rawNote) {
+        if (/^đã\s*tặng\b/i.test(rawNote)) {
+          return rawNote;
+        }
+        return `Đã tặng ${rawNote}`;
+      }
+      const match = (item.status || "").match(/đã\s*tặng\s*[-–:]?\s*(.+)/i);
+      if (match && match[1].trim()) {
+        return `Đã tặng ${match[1].trim()}`;
+      }
+      if (/đã\s*tặng/i.test(item.status || "")) {
+        return "Đã tặng";
+      }
+      return "";
+    }
+
     function getFilteredNames() {
       const q = normalize(state.search);
       return allNames.filter(item => {
@@ -964,15 +964,17 @@
           !q ||
           normalize(item.name).includes(q) ||
           normalize(item.hanzi).includes(q) ||
+          normalize(item.note).includes(q) ||
           normalize(item.meaning).includes(q);
         const matchType =
           state.type === "Tất cả" || normalize(item.type) === normalize(state.type);
         const matchLength =
           state.length === "Tất cả" || normalize(item.length) === normalize(state.length);
+        const taken = isItemTaken(item);
         const matchStatus =
           state.status === "Tất cả" ||
-          (state.status === "Còn trống" && !normalize(item.status).includes("đã")) ||
-          (state.status === "Đã có chủ" && normalize(item.status).includes("đã"));
+          (state.status === "Còn trống" && !taken) ||
+          (state.status === "Đã có chủ" && taken);
         return matchSearch && matchType && matchLength && matchStatus;
       });
     }
@@ -1028,9 +1030,11 @@
 
       listEl.innerHTML = filtered
         .map(item => {
-          const isTaken = normalize(item.status).includes("đã");
+          const isTaken = isItemTaken(item);
           const badgeClass = isTaken ? "status-taken" : "status-free";
           const badgeLabel = isTaken ? "Đã có chủ" : "Chưa có chủ";
+          const giftNoteText = isTaken ? buildGiftNoteText(item) : "";
+
           return `
             <article class="name-card">
               <div class="name-top">
@@ -1044,6 +1048,7 @@
                 ${item.type ? `<span class="meta-tag">${item.type}</span>` : ""}
                 ${item.length ? `<span class="meta-tag">${item.length}</span>` : ""}
               </div>
+              ${giftNoteText ? `<div class="gift-note">✿ ${highlightText(giftNoteText, state.search)}</div>` : ""}
               <div class="meaning-box">${formatMeaning(item.meaning, state.search)}</div>
               <div class="card-actions">
                 <button class="copy-btn" type="button" data-copy="${item.name}${item.hanzi ? " (" + item.hanzi + ")" : ""}">
