@@ -169,16 +169,69 @@
       font-weight: 700;
       line-height: 1.22;
       color: var(--blue-ink);
-      margin-bottom: 8px;
+      margin-bottom: 14px;
       text-shadow: 0 1px 0 #ffffff;
     }
 
-    .scroll-frame p {
-      font-size: 1.05rem;
-      font-style: italic;
-      color: var(--pink-deep);
-      max-width: 480px;
+    .hero-proclamation {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
       margin: 0 auto;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px dashed rgba(212, 106, 132, 0.42);
+      border-radius: 14px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      color: var(--ink-dark);
+      text-align: center;
+    }
+
+    .hero-proclamation p {
+      margin-bottom: 8px;
+    }
+
+    .hero-proclamation p:last-child {
+      margin-bottom: 0;
+    }
+
+    .hero-proclamation .author-intro {
+      font-weight: 700;
+      color: var(--pink-deep);
+      font-size: 1.03rem;
+    }
+
+    .hero-fb-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin: 4px 0 8px;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--blue-mist) 100%);
+      border: 1px solid var(--blue-celadon);
+      color: var(--blue-royal);
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      word-break: break-all;
+      transition: all 0.18s ease;
+    }
+
+    .hero-fb-link:hover {
+      background: var(--pink-soft);
+      border-color: var(--pink-accent);
+      color: var(--pink-deep);
+    }
+
+    .hero-proclamation .copyright-notice {
+      font-style: italic;
+      font-size: 0.94rem;
+      color: var(--blue-ink);
+      padding-top: 8px;
+      border-top: 1px dashed rgba(122, 167, 199, 0.45);
     }
 
     .hero-meta {
@@ -693,7 +746,16 @@
 
         <div class="hero-badge">Thư Các Danh Tự</div>
         <h1>Danh tự có ý, mỹ tự có hồn.</h1>
-        <p>Không gian sưu tầm và lưu giữ những danh tự.</p>
+
+        <div class="hero-proclamation">
+          <p class="author-intro">Danh tự do Tây Quý Mi đích thân suy tưởng và chấp bút.</p>
+          <p>Phàm những ai hữu duyên, đem lòng yêu mến các danh tự nơi đây, xin hãy ghé qua đường dẫn Facebook dưới đây để cùng trao đổi, luận bàn về danh tự.</p>
+          <a class="hero-fb-link" href="https://www.facebook.com/share/1CU4xT1Avw/" target="_blank" rel="noopener noreferrer">
+            🔗 https://www.facebook.com/share/1CU4xT1Avw/
+          </a>
+          <p class="copyright-notice">Nghiêm cấm mọi hành vi tự tiện sao chép, chiếm dụng hoặc sử dụng danh tự khi chưa được sự chấp thuận của chủ nhân. Mong chư vị tự trọng, giữ gìn phép tắc, tôn trọng tâm huyết của người sáng danh.</p>
+        </div>
+
         <div class="hero-meta">
           <span class="sync-pill" id="syncStatus">Đang dùng dữ liệu mẫu</span>
           <span id="totalCounter">0 danh tự</span>
@@ -730,6 +792,8 @@
               <button class="pill" data-type="Trung tính" type="button">Trung tính</button>
               <button class="pill" data-type="Đôi nam" type="button">Đôi nam</button>
               <button class="pill" data-type="Đôi nữ" type="button">Đôi nữ</button>
+              <button class="pill" data-type="Đôi nam nữ" type="button">Đôi nam nữ</button>
+              <button class="pill" data-type="Tên nhóm" type="button">Tên nhóm</button>
             </div>
           </div>
 
