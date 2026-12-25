@@ -234,6 +234,15 @@
       border-top: 1px dashed rgba(122, 167, 199, 0.45);
     }
 
+    .hero-proclamation .unexplained-note {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed rgba(212, 106, 132, 0.35);
+      color: var(--pink-deep);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
     .hero-meta {
       margin-top: 16px;
       display: flex;
@@ -606,6 +615,26 @@
       font-style: italic;
     }
 
+    .meaning-empty {
+      margin: 0;
+      color: var(--ink-muted);
+      font-style: italic;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .meaning-empty-badge {
+      background: var(--pink-soft);
+      border: 1px dashed var(--pink-blossom);
+      color: var(--pink-deep);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 1px 10px;
+      border-radius: 999px;
+    }
+
     .card-actions {
       position: relative;
       display: flex;
@@ -754,6 +783,7 @@
             🔗 https://www.facebook.com/share/1CU4xT1Avw/
           </a>
           <p class="copyright-notice">Nghiêm cấm mọi hành vi tự tiện sao chép, chiếm dụng hoặc sử dụng danh tự khi chưa được sự chấp thuận của chủ nhân. Mong chư vị tự trọng, giữ gìn phép tắc, tôn trọng tâm huyết của người sáng danh.</p>
+          <p class="unexplained-note">✿ Ghi chú: Một số danh tự hiện chưa giải nghĩa và sẽ được cập nhật dần; bạn có thể lọc nhanh ở mục Trạng thái bên dưới.</p>
         </div>
 
         <div class="hero-meta">
@@ -813,6 +843,7 @@
               <button class="pill active" data-status="Tất cả" type="button">Tất cả</button>
               <button class="pill" data-status="Còn trống" type="button">Chưa có chủ</button>
               <button class="pill" data-status="Đã có chủ" type="button">Đã có chủ</button>
+              <button class="pill" data-status="Chưa giải nghĩa" type="button">Chưa giải nghĩa</button>
             </div>
           </div>
         </div>
@@ -965,10 +996,24 @@
       return text.replace(regex, "<mark>$1</mark>");
     }
 
-    function formatMeaning(rawText, query) {
-      if (!rawText) return "";
+    function normalize(str) {
+      return (str || "").toString().trim().toLowerCase();
+    }
 
-      const intentSplit = rawText.split(/\s*(?:—|--|-)\s*(?=dụng ý\s*:)/i);
+    function isUnexplained(item) {
+      const m = normalize(item.meaning);
+      const st = normalize(item.status);
+      const nt = normalize(item.note);
+      return !m || m.includes("chưa giải nghĩa") || st.includes("chưa giải nghĩa") || nt.includes("chưa giải nghĩa");
+    }
+
+    function formatMeaning(rawText, query) {
+      const raw = (rawText || "").trim();
+      if (!raw || normalize(raw) === "chưa giải nghĩa") {
+        return `<p class="meaning-empty"><span class="meaning-empty-badge">✿ Chưa giải nghĩa</span> <span>Đang chờ bổ sung chú giải.</span></p>`;
+      }
+
+      const intentSplit = raw.split(/\s*(?:—|--|-)\s*(?=dụng ý\s*:)/i);
       const mainPart = intentSplit[0] || "";
       const intentPart = intentSplit.slice(1).join(" — ");
 
@@ -991,10 +1036,6 @@
       }
 
       return html;
-    }
-
-    function normalize(str) {
-      return (str || "").toString().trim().toLowerCase();
     }
 
     function isItemTaken(item) {
@@ -1035,10 +1076,12 @@
         const matchLength =
           state.length === "Tất cả" || normalize(item.length) === normalize(state.length);
         const taken = isItemTaken(item);
+        const unexplained = isUnexplained(item);
         const matchStatus =
           state.status === "Tất cả" ||
           (state.status === "Còn trống" && !taken) ||
-          (state.status === "Đã có chủ" && taken);
+          (state.status === "Đã có chủ" && taken) ||
+          (state.status === "Chưa giải nghĩa" && unexplained);
         return matchSearch && matchType && matchLength && matchStatus;
       });
     }
