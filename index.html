@@ -6,25 +6,28 @@
   <title>Thư Các Danh Tự — Danh tự có ý, mỹ tự có hồn</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=Noto+Serif+SC:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Dancing+Script:wght@600;700&family=Noto+Serif+SC:wght@500;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-silk: #fffcfd;
-      --bg-paper: #fdf6f8;
-      --pink-soft: #fce8ee;
-      --pink-blossom: #f4b8c8;
-      --pink-accent: #d46a84;
-      --pink-deep: #9e3d56;
-      --blue-mist: #eaf3fa;
-      --blue-celadon: #7aa7c7;
-      --blue-royal: #2c5270;
-      --blue-ink: #1e3548;
-      --ink-dark: #253342;
-      --ink-muted: #5a6d7e;
-      --status-free-bg: #e6f4f1;
-      --status-free-text: #22665b;
-      --status-taken-bg: #fce6ea;
-      --status-taken-text: #a3384d;
+      --bg-cream: #fbf6f3;
+      --bg-paper: #fffaf8;
+      --bg-blush: #f7e6ea;
+      --pink-lace: #f3d5de;
+      --pink-ribbon: #dfa6b5;
+      --pink-rose: #c47488;
+      --pink-deep: #8c4658;
+      --sage-mist: #eef3ec;
+      --sage-soft: #b8c7b3;
+      --sage-moss: #6f846b;
+      --sage-deep: #465743;
+      --gold-soft: #e2cfa8;
+      --gold-antique: #b4935e;
+      --ink-dark: #4a3f3d;
+      --ink-muted: #7c6d6a;
+      --status-free-bg: #e7f0e5;
+      --status-free-text: #466143;
+      --status-taken-bg: #f9e3e8;
+      --status-taken-text: #944457;
     }
 
     * {
@@ -34,162 +37,193 @@
     }
 
     body {
-      background: radial-gradient(circle at top, #2c4a66 0%, #172636 100%);
+      background-color: #e8e0db;
+      background-image:
+        radial-gradient(rgba(180, 147, 94, 0.14) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(247, 230, 234, 0.48) 50%, rgba(251, 246, 243, 0.48) 50%);
+      background-size: 24px 24px, 36px 36px;
       color: var(--ink-dark);
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-size: 17px;
       line-height: 1.65;
-      padding: 24px 12px 56px;
+      padding: 28px 12px 60px;
       display: flex;
       justify-content: center;
       min-height: 100vh;
     }
 
+    /* Khung chính mang hơi hướng sổ tay & khung ren vintage */
     .app-shell {
       position: relative;
       width: 100%;
-      max-width: 680px;
-      background: linear-gradient(180deg, #fffdfd 0%, #fdf5f8 45%, #f3f8fc 100%);
-      border-radius: 22px;
+      max-width: 700px;
+      background:
+        radial-gradient(circle at top left, rgba(247, 230, 234, 0.72) 0%, transparent 45%),
+        radial-gradient(circle at bottom right, rgba(238, 243, 236, 0.78) 0%, transparent 48%),
+        linear-gradient(180deg, #fffdfb 0%, #fbf4f1 50%, #f6f8f4 100%);
+      border-radius: 28px;
       overflow: hidden;
+      border: 2px solid #ffffff;
       box-shadow:
-        0 25px 65px rgba(12, 24, 38, 0.55),
-        inset 0 0 0 2px #ffffff,
-        inset 0 0 0 5px rgba(122, 167, 199, 0.35);
+        0 20px 55px rgba(92, 68, 66, 0.18),
+        0 0 0 1px rgba(180, 147, 94, 0.35),
+        inset 0 0 0 6px rgba(243, 213, 222, 0.35),
+        inset 0 0 0 8px rgba(255, 255, 255, 0.9);
     }
 
+    /* Viền ren lượn sóng phía trên */
+    .app-shell::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 14px;
+      background-image: radial-gradient(circle at 10px 0, #fffdfb 10px, transparent 10.5px);
+      background-size: 20px 14px;
+      filter: drop-shadow(0 2px 2px rgba(140, 70, 88, 0.1));
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    /* Họa tiết hoa hồng, nơ và lá rêu */
     .decor-top-right {
       position: absolute;
-      top: -8px;
-      right: -10px;
-      width: 240px;
-      height: 220px;
+      top: -6px;
+      right: -8px;
+      width: 220px;
+      height: 200px;
       pointer-events: none;
       z-index: 2;
-      opacity: 0.92;
+      opacity: 0.9;
+    }
+
+    .decor-top-left {
+      position: absolute;
+      top: 8px;
+      left: -6px;
+      width: 150px;
+      height: 140px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: 0.88;
     }
 
     .decor-bottom-left {
       position: absolute;
-      bottom: 10px;
+      bottom: 6px;
       left: -10px;
       width: 210px;
-      height: 180px;
+      height: 170px;
       pointer-events: none;
       z-index: 1;
       opacity: 0.85;
     }
 
-    .scroll-wrapper {
+    /* Phần Hero dạng khung thiệp ren cổ điển */
+    .hero-wrapper {
       position: relative;
-      padding: 26px 20px 10px;
+      padding: 36px 22px 12px;
       z-index: 3;
     }
 
-    .scroll-frame {
+    .hero-frame {
       position: relative;
-      background: linear-gradient(135deg, #ffffff 0%, #fff4f7 55%, #eef6fc 100%);
-      border-top: 3px solid var(--blue-celadon);
-      border-bottom: 3px solid var(--blue-celadon);
-      margin: 0 14px;
-      padding: 26px 22px 24px;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(253, 245, 247, 0.88) 100%);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 24px;
+      padding: 34px 24px 26px;
       text-align: center;
       box-shadow:
-        0 10px 28px rgba(44, 82, 112, 0.12),
-        inset 0 0 24px rgba(244, 184, 200, 0.25);
+        0 12px 30px rgba(140, 70, 88, 0.09),
+        inset 0 0 0 5px #ffffff,
+        inset 0 0 0 6px rgba(223, 166, 181, 0.55);
     }
 
-    .scroll-frame::before {
-      content: "";
+    /* Nơ ruy băng hồng gắn đỉnh khung Hero */
+    .hero-bow {
       position: absolute;
-      inset: 6px;
-      border: 1px solid rgba(212, 106, 132, 0.35);
-      pointer-events: none;
-    }
-
-    .scroll-roller {
-      position: absolute;
-      top: -8px;
-      bottom: -8px;
-      width: 18px;
-      background: linear-gradient(90deg, #2c5270 0%, #8cb8d8 45%, #2c5270 100%);
-      border-radius: 6px;
-      box-shadow: 0 4px 12px rgba(23, 38, 54, 0.35);
-      z-index: 4;
-    }
-
-    .scroll-roller.left {
-      left: -15px;
-    }
-
-    .scroll-roller.right {
-      right: -15px;
-    }
-
-    .scroll-roller::before,
-    .scroll-roller::after {
-      content: "";
-      position: absolute;
-      left: 3px;
-      width: 12px;
-      height: 10px;
-      background: linear-gradient(90deg, #b86b82, #f5c6d3, #b86b82);
-      border: 1px solid #8c4559;
-    }
-
-    .scroll-roller::before {
-      top: -10px;
-      border-radius: 4px 4px 0 0;
-    }
-
-    .scroll-roller::after {
-      bottom: -10px;
-      border-radius: 0 0 4px 4px;
+      top: -22px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 96px;
+      height: 44px;
+      z-index: 6;
+      filter: drop-shadow(0 3px 5px rgba(140, 70, 88, 0.16));
     }
 
     .hero-badge {
       display: inline-block;
       font-family: 'Playfair Display', serif;
-      font-size: 0.82rem;
-      font-weight: 700;
-      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--blue-royal);
+      color: var(--sage-deep);
       padding: 5px 18px;
       border-radius: 999px;
-      background: linear-gradient(90deg, var(--blue-mist), #ffffff, var(--pink-soft));
-      border: 1px solid var(--blue-celadon);
-      box-shadow: 0 2px 8px rgba(44, 82, 112, 0.08);
-      margin-bottom: 14px;
+      background: linear-gradient(90deg, var(--sage-mist), #ffffff, var(--bg-blush));
+      border: 1px solid var(--sage-soft);
+      box-shadow: 0 2px 8px rgba(70, 87, 67, 0.08);
+      margin-bottom: 12px;
     }
 
-    .scroll-frame h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(1.85rem, 5.5vw, 2.5rem);
+    .hero-frame h1 {
+      font-family: 'Dancing Script', 'Playfair Display', cursive;
+      font-size: clamp(2.15rem, 6.2vw, 2.95rem);
       font-weight: 700;
-      line-height: 1.22;
-      color: var(--blue-ink);
-      margin-bottom: 14px;
-      text-shadow: 0 1px 0 #ffffff;
+      line-height: 1.25;
+      color: var(--pink-deep);
+      margin-bottom: 6px;
+      text-shadow: 0 1px 0 #ffffff, 0 2px 8px rgba(223, 166, 181, 0.35);
+    }
+
+    .hero-subtitle {
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--sage-moss);
+      margin-bottom: 16px;
+      letter-spacing: 0.03em;
+    }
+
+    .hero-divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 0 auto 16px;
+      max-width: 260px;
+      color: var(--gold-antique);
+      font-size: 0.9rem;
+    }
+
+    .hero-divider::before,
+    .hero-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold-soft), transparent);
     }
 
     .hero-proclamation {
       position: relative;
       z-index: 1;
-      max-width: 520px;
+      max-width: 530px;
       margin: 0 auto;
-      padding: 12px 14px;
-      background: rgba(255, 255, 255, 0.72);
-      border: 1px dashed rgba(212, 106, 132, 0.42);
-      border-radius: 14px;
-      font-size: 0.98rem;
-      line-height: 1.65;
+      padding: 16px 18px;
+      background: rgba(255, 253, 251, 0.85);
+      border: 1px dashed rgba(196, 116, 136, 0.45);
+      border-radius: 16px;
+      font-size: 0.99rem;
+      line-height: 1.68;
       color: var(--ink-dark);
       text-align: center;
     }
 
     .hero-proclamation p {
-      margin-bottom: 8px;
+      margin-bottom: 9px;
     }
 
     .hero-proclamation p:last-child {
@@ -199,7 +233,7 @@
     .hero-proclamation .author-intro {
       font-weight: 700;
       color: var(--pink-deep);
-      font-size: 1.03rem;
+      font-size: 1.04rem;
     }
 
     .hero-fb-link {
@@ -208,64 +242,67 @@
       justify-content: center;
       gap: 6px;
       margin: 4px 0 8px;
-      padding: 5px 14px;
+      padding: 6px 16px;
       border-radius: 999px;
-      background: linear-gradient(180deg, #ffffff 0%, var(--blue-mist) 100%);
-      border: 1px solid var(--blue-celadon);
-      color: var(--blue-royal);
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-blush) 100%);
+      border: 1px solid var(--pink-ribbon);
+      color: var(--pink-deep);
       font-weight: 700;
-      font-size: 0.92rem;
+      font-size: 0.91rem;
       text-decoration: none;
       word-break: break-all;
-      transition: all 0.18s ease;
+      box-shadow: 0 2px 6px rgba(140, 70, 88, 0.08);
+      transition: all 0.2s ease;
     }
 
     .hero-fb-link:hover {
-      background: var(--pink-soft);
-      border-color: var(--pink-accent);
-      color: var(--pink-deep);
+      background: var(--sage-mist);
+      border-color: var(--sage-soft);
+      color: var(--sage-deep);
+      transform: translateY(-1px);
     }
 
     .hero-proclamation .copyright-notice {
       font-style: italic;
       font-size: 0.94rem;
-      color: var(--blue-ink);
-      padding-top: 8px;
-      border-top: 1px dashed rgba(122, 167, 199, 0.45);
+      color: var(--ink-muted);
+      padding-top: 9px;
+      border-top: 1px dashed rgba(180, 147, 94, 0.35);
     }
 
     .hero-proclamation .unexplained-note {
       margin-top: 8px;
       padding-top: 8px;
-      border-top: 1px dashed rgba(212, 106, 132, 0.35);
-      color: var(--pink-deep);
+      border-top: 1px dashed rgba(223, 166, 181, 0.5);
+      color: var(--sage-deep);
       font-size: 0.92rem;
       font-weight: 700;
     }
 
     .hero-meta {
-      margin-top: 16px;
+      margin-top: 18px;
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
       align-items: center;
-      font-size: 0.85rem;
-      color: var(--blue-royal);
+      font-size: 0.88rem;
+      color: var(--sage-deep);
+      font-weight: 600;
     }
 
     .sync-pill {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid rgba(122, 167, 199, 0.5);
-      padding: 3px 12px;
+      background: var(--sage-mist);
+      border: 1px solid var(--sage-soft);
+      padding: 3px 14px;
       border-radius: 999px;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .content {
       position: relative;
       z-index: 3;
-      padding: 16px 20px 32px;
+      padding: 20px 22px 34px;
     }
 
     .section-heading {
@@ -273,42 +310,48 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
-      padding-bottom: 6px;
-      border-bottom: 1px dashed rgba(122, 167, 199, 0.45);
+      padding-bottom: 8px;
+      border-bottom: 1px dashed rgba(180, 147, 94, 0.45);
     }
 
     .section-heading h2 {
       font-family: 'Playfair Display', serif;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--blue-royal);
+      font-style: italic;
+      font-size: 1.38rem;
+      font-weight: 600;
+      color: var(--pink-deep);
     }
 
     .reset-link {
       background: #ffffff;
-      border: 1px solid var(--pink-blossom);
+      border: 1px solid var(--pink-ribbon);
       border-radius: 999px;
-      padding: 4px 12px;
+      padding: 4px 14px;
       color: var(--pink-deep);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.2s ease;
+      box-shadow: 0 2px 6px rgba(140, 70, 88, 0.06);
     }
 
     .reset-link:hover {
-      background: var(--pink-soft);
+      background: var(--bg-blush);
+      transform: translateY(-1px);
     }
 
+    /* Hộp tìm kiếm & bộ lọc */
     .filter-box {
       position: relative;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(252, 232, 238, 0.45) 100%);
-      border: 1.5px solid var(--blue-celadon);
-      border-radius: 20px;
-      padding: 18px 16px 20px;
-      margin-bottom: 22px;
-      box-shadow: 0 8px 24px rgba(44, 82, 112, 0.06);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(247, 230, 234, 0.42) 100%);
+      border: 1.5px solid var(--pink-ribbon);
+      border-radius: 22px;
+      padding: 20px 18px 22px;
+      margin-bottom: 24px;
+      box-shadow:
+        0 10px 26px rgba(140, 70, 88, 0.07),
+        inset 0 0 0 4px rgba(255, 255, 255, 0.8);
     }
 
     .search-wrap {
@@ -318,35 +361,36 @@
 
     .search-input {
       width: 100%;
-      padding: 11px 40px 11px 16px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(122, 167, 199, 0.6);
-      background: #ffffff;
+      padding: 12px 42px 12px 18px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(180, 147, 94, 0.48);
+      background: #fffdfb;
       font-family: 'Cormorant Garamond', serif;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       font-weight: 600;
       color: var(--ink-dark);
       outline: none;
+      box-shadow: inset 0 1px 4px rgba(92, 68, 66, 0.06);
       transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     .search-input::placeholder {
-      color: #8b9aa8;
+      color: #9e8d89;
       font-style: italic;
     }
 
     .search-input:focus {
-      border-color: var(--pink-accent);
-      box-shadow: 0 0 0 3px rgba(212, 106, 132, 0.14);
+      border-color: var(--pink-rose);
+      box-shadow: 0 0 0 3px rgba(223, 166, 181, 0.28);
     }
 
     .clear-btn {
       position: absolute;
-      right: 10px;
+      right: 12px;
       top: 50%;
       transform: translateY(-50%);
-      background: var(--pink-soft);
-      border: 1px solid var(--pink-blossom);
+      background: var(--bg-blush);
+      border: 1px solid var(--pink-ribbon);
       width: 24px;
       height: 24px;
       border-radius: 50%;
@@ -364,16 +408,17 @@
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-top: 9px;
+      margin-top: 10px;
       align-items: center;
-      font-size: 0.9rem;
+      font-size: 0.92rem;
       color: var(--ink-muted);
+      padding-left: 6px;
     }
 
     .chip-suggest {
       background: #ffffff;
-      border: 1px solid var(--pink-blossom);
-      padding: 2px 10px;
+      border: 1px solid var(--pink-ribbon);
+      padding: 2px 11px;
       border-radius: 999px;
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.92rem;
@@ -384,7 +429,7 @@
     }
 
     .chip-suggest:hover {
-      background: var(--pink-soft);
+      background: var(--bg-blush);
     }
 
     .filter-grid {
@@ -394,19 +439,19 @@
 
     .filter-plaque {
       position: relative;
-      background: linear-gradient(180deg, #ffffff 0%, #f6fafd 100%);
-      border: 1.5px solid var(--blue-celadon);
-      border-radius: 16px;
+      background: rgba(255, 253, 251, 0.9);
+      border: 1px solid var(--gold-soft);
+      border-radius: 18px;
       padding: 14px 14px 13px;
-      box-shadow: 0 4px 12px rgba(44, 82, 112, 0.05);
+      box-shadow: 0 4px 12px rgba(92, 68, 66, 0.04);
     }
 
     .filter-plaque::before {
       content: "";
       position: absolute;
       inset: 4px;
-      border: 1px solid rgba(212, 106, 132, 0.28);
-      border-radius: 12px;
+      border: 1px dashed rgba(223, 166, 181, 0.55);
+      border-radius: 14px;
       pointer-events: none;
     }
 
@@ -416,13 +461,14 @@
       align-items: center;
       gap: 6px;
       font-family: 'Playfair Display', serif;
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--pink-deep);
-      background: var(--pink-soft);
-      border: 1px solid var(--pink-blossom);
-      padding: 2px 12px;
+      font-style: italic;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--sage-deep);
+      background: var(--sage-mist);
+      border: 1px solid var(--sage-soft);
+      padding: 2px 13px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
@@ -437,30 +483,30 @@
 
     .pill {
       position: relative;
-      padding: 6px 14px;
-      border-radius: 12px;
-      border: 1.5px solid rgba(122, 167, 199, 0.65);
-      background: linear-gradient(180deg, #ffffff 0%, #eef6fc 100%);
-      color: var(--blue-ink);
+      padding: 5px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--pink-ribbon);
+      background: linear-gradient(180deg, #ffffff 0%, #fdf3f5 100%);
+      color: var(--ink-dark);
       font-family: 'Cormorant Garamond', serif;
       font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
       transition: all 0.18s ease;
-      box-shadow: 0 2px 5px rgba(44, 82, 112, 0.06);
+      box-shadow: 0 2px 4px rgba(140, 70, 88, 0.05);
     }
 
     .pill:hover {
-      border-color: var(--pink-accent);
-      background: linear-gradient(180deg, #ffffff 0%, var(--pink-soft) 100%);
+      border-color: var(--pink-rose);
+      background: var(--bg-blush);
       transform: translateY(-1px);
     }
 
     .pill.active {
-      background: linear-gradient(135deg, #e57a94 0%, #c4536f 100%);
+      background: linear-gradient(135deg, #d78a9d 0%, #b56478 100%);
       color: #ffffff;
-      border-color: #9e3d56;
-      box-shadow: 0 4px 10px rgba(196, 83, 111, 0.28);
+      border-color: var(--pink-deep);
+      box-shadow: 0 4px 10px rgba(140, 70, 88, 0.24);
     }
 
     .result-bar {
@@ -468,24 +514,25 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 14px;
-      font-size: 0.95rem;
+      font-size: 0.96rem;
       font-weight: 600;
-      color: var(--blue-royal);
-      padding: 0 4px;
+      color: var(--sage-deep);
+      padding: 0 6px;
     }
 
+    /* Thẻ hiển thị từng danh tự */
     .name-list {
       display: grid;
-      gap: 16px;
+      gap: 18px;
     }
 
     .name-card {
       position: relative;
-      background: linear-gradient(180deg, #ffffff 0%, #fff9fb 100%);
-      border: 1.5px solid rgba(122, 167, 199, 0.6);
-      border-radius: 18px;
-      padding: 18px 18px 16px;
-      box-shadow: 0 8px 22px rgba(44, 82, 112, 0.07);
+      background: linear-gradient(180deg, #ffffff 0%, #fff9f7 100%);
+      border: 1.5px solid var(--gold-soft);
+      border-radius: 20px;
+      padding: 20px 20px 16px;
+      box-shadow: 0 8px 22px rgba(140, 70, 88, 0.07);
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
 
@@ -493,14 +540,14 @@
       content: "";
       position: absolute;
       inset: 5px;
-      border: 1px solid rgba(244, 184, 200, 0.45);
-      border-radius: 13px;
+      border: 1px dashed rgba(223, 166, 181, 0.6);
+      border-radius: 15px;
       pointer-events: none;
     }
 
     .name-card:hover {
       transform: translateY(-2px);
-      box-shadow: 0 12px 26px rgba(212, 106, 132, 0.14);
+      box-shadow: 0 12px 28px rgba(140, 70, 88, 0.13);
     }
 
     .name-top {
@@ -511,7 +558,7 @@
       gap: 12px;
       margin-bottom: 10px;
       padding-bottom: 8px;
-      border-bottom: 1px solid rgba(244, 184, 200, 0.5);
+      border-bottom: 1px dashed rgba(180, 147, 94, 0.38);
     }
 
     .name-title-group {
@@ -525,20 +572,20 @@
       font-family: 'Playfair Display', serif;
       font-size: 1.55rem;
       font-weight: 700;
-      color: var(--blue-ink);
+      color: var(--pink-deep);
     }
 
     .name-han {
       font-family: 'Noto Serif SC', serif;
-      font-size: 1.18rem;
-      color: var(--pink-accent);
+      font-size: 1.16rem;
+      color: var(--sage-moss);
       font-weight: 700;
     }
 
     .status-badge {
       font-size: 0.84rem;
       font-weight: 700;
-      padding: 3px 12px;
+      padding: 3px 13px;
       border-radius: 999px;
       white-space: nowrap;
       border: 1px solid currentColor;
@@ -563,12 +610,12 @@
     }
 
     .meta-tag {
-      font-size: 0.85rem;
-      background: var(--blue-mist);
-      border: 1px solid rgba(122, 167, 199, 0.45);
-      color: var(--blue-royal);
+      font-size: 0.86rem;
+      background: var(--sage-mist);
+      border: 1px solid var(--sage-soft);
+      color: var(--sage-deep);
       padding: 2px 11px;
-      border-radius: 8px;
+      border-radius: 999px;
       font-weight: 700;
     }
 
@@ -578,29 +625,29 @@
       align-items: center;
       gap: 6px;
       margin-bottom: 12px;
-      padding: 4px 12px;
-      border-radius: 10px;
-      background: linear-gradient(90deg, #fff0f4 0%, #f2f8fd 100%);
-      border: 1px solid rgba(212, 106, 132, 0.4);
+      padding: 4px 13px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--bg-blush) 0%, #fffdfb 100%);
+      border: 1px solid var(--pink-ribbon);
       color: var(--pink-deep);
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       font-weight: 700;
     }
 
     .meaning-box {
       position: relative;
-      background: rgba(255, 255, 255, 0.78);
-      border-left: 3px solid var(--pink-blossom);
-      border-radius: 0 10px 10px 0;
-      padding: 10px 12px;
+      background: rgba(251, 246, 243, 0.72);
+      border-left: 3px solid var(--pink-ribbon);
+      border-radius: 0 12px 12px 0;
+      padding: 11px 14px;
       margin-bottom: 14px;
       font-size: 1.04rem;
       line-height: 1.75;
-      color: #2b3a4a;
+      color: var(--ink-dark);
     }
 
     .meaning-line {
-      margin-bottom: 8px;
+      margin-bottom: 7px;
     }
 
     .meaning-line:last-child {
@@ -608,10 +655,10 @@
     }
 
     .meaning-intent {
-      margin-top: 10px;
+      margin-top: 9px;
       padding-top: 8px;
-      border-top: 1px dashed rgba(212, 106, 132, 0.35);
-      color: var(--blue-ink);
+      border-top: 1px dashed rgba(180, 147, 94, 0.4);
+      color: var(--sage-deep);
       font-style: italic;
     }
 
@@ -626,10 +673,10 @@
     }
 
     .meaning-empty-badge {
-      background: var(--pink-soft);
-      border: 1px dashed var(--pink-blossom);
+      background: var(--bg-blush);
+      border: 1px dashed var(--pink-rose);
       color: var(--pink-deep);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       font-weight: 700;
       padding: 1px 10px;
       border-radius: 999px;
@@ -643,26 +690,28 @@
     }
 
     .copy-btn {
-      background: linear-gradient(180deg, #ffffff 0%, var(--pink-soft) 100%);
-      border: 1px solid var(--pink-blossom);
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-blush) 100%);
+      border: 1px solid var(--pink-ribbon);
       color: var(--pink-deep);
       font-family: 'Cormorant Garamond', serif;
-      font-size: 0.92rem;
+      font-size: 0.94rem;
       font-weight: 700;
-      padding: 5px 14px;
+      padding: 5px 15px;
       border-radius: 999px;
       cursor: pointer;
-      transition: all 0.15s;
+      transition: all 0.18s ease;
+      box-shadow: 0 2px 5px rgba(140, 70, 88, 0.06);
     }
 
     .copy-btn:hover {
-      background: var(--pink-accent);
+      background: var(--pink-rose);
+      border-color: var(--pink-deep);
       color: #ffffff;
     }
 
     mark {
-      background: #fbd0dc;
-      color: var(--blue-ink);
+      background: #f4ccd7;
+      color: var(--pink-deep);
       padding: 0 3px;
       border-radius: 4px;
     }
@@ -670,9 +719,9 @@
     .empty-state {
       text-align: center;
       padding: 36px 18px;
-      background: #ffffff;
-      border: 1.5px dashed var(--blue-celadon);
-      border-radius: 16px;
+      background: #fffdfb;
+      border: 1.5px dashed var(--pink-ribbon);
+      border-radius: 18px;
       color: var(--ink-muted);
       font-size: 1.05rem;
     }
@@ -680,14 +729,13 @@
     .quote-footer {
       position: relative;
       z-index: 3;
-      margin-top: 30px;
-      padding: 20px 16px 6px;
-      border-top: 1px solid rgba(122, 167, 199, 0.4);
+      margin-top: 32px;
+      padding: 22px 16px 6px;
+      border-top: 1px dashed rgba(180, 147, 94, 0.45);
       text-align: center;
-      font-family: 'Playfair Display', serif;
-      font-style: italic;
-      font-size: 1.18rem;
-      color: var(--blue-royal);
+      font-family: 'Dancing Script', 'Playfair Display', cursive;
+      font-size: 1.48rem;
+      color: var(--pink-deep);
     }
 
     @media (max-width: 520px) {
@@ -696,85 +744,107 @@
       }
       .app-shell {
         border-radius: 0;
+        border: none;
       }
-      .scroll-wrapper {
-        padding: 18px 10px 8px;
+      .hero-wrapper {
+        padding: 32px 14px 10px;
+      }
+      .hero-frame {
+        padding: 30px 16px 22px;
+      }
+      .content {
+        padding: 16px 14px 30px;
       }
     }
   </style>
 </head>
 <body>
   <div class="app-shell">
-    <svg class="decor-top-right" viewBox="0 0 260 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M265 15 C210 35, 165 65, 105 95 C75 110, 48 118, 25 122" stroke="#8a6268" stroke-width="3.2" stroke-linecap="round"/>
-      <path d="M185 52 C162 32, 138 22, 115 18" stroke="#8a6268" stroke-width="2" stroke-linecap="round"/>
-      <path d="M145 75 C135 102, 120 124, 98 140" stroke="#8a6268" stroke-width="2" stroke-linecap="round"/>
-      <path d="M115 18 C102 10, 92 14, 98 24 C104 28, 112 24, 115 18 Z" fill="#89b8a8"/>
-      <path d="M168 42 C160 28, 148 30, 152 42 C156 48, 164 46, 168 42 Z" fill="#7aa7c7"/>
-      <path d="M98 140 C86 144, 84 154, 95 152 C102 150, 102 144, 98 140 Z" fill="#89b8a8"/>
-      <g transform="translate(185, 52)">
-        <circle cx="0" cy="-10" r="7" fill="#f9c8d6"/>
-        <circle cx="9.5" cy="-3" r="7" fill="#f7b7ca"/>
-        <circle cx="6" cy="8" r="7" fill="#f9c8d6"/>
-        <circle cx="-6" cy="8" r="7" fill="#f7b7ca"/>
-        <circle cx="-9.5" cy="-3" r="7" fill="#f9c8d6"/>
-        <circle cx="0" cy="0" r="3.5" fill="#d46a84"/>
+    <!-- Nhành hoa & chìa khóa cổ góc phải trên -->
+    <svg class="decor-top-right" viewBox="0 0 240 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M245 18 C195 36, 152 62, 102 92 C72 108, 46 116, 22 120" stroke="#9e827a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M174 52 C154 34, 130 24, 108 20" stroke="#9e827a" stroke-width="1.8" stroke-linecap="round"/>
+      <path d="M138 74 C130 100, 114 120, 94 134" stroke="#9e827a" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M108 20 C95 12, 85 16, 92 26 C98 30, 106 26, 108 20 Z" fill="#a8bfa2"/>
+      <path d="M158 42 C150 28, 138 30, 142 42 C146 48, 154 46, 158 42 Z" fill="#8ea688"/>
+      <path d="M94 134 C82 138, 80 148, 91 146 C98 144, 98 138, 94 134 Z" fill="#a8bfa2"/>
+      <g transform="translate(174, 52)">
+        <circle cx="0" cy="-9" r="6.5" fill="#f5ccd6"/>
+        <circle cx="8.5" cy="-3" r="6.5" fill="#eebbca"/>
+        <circle cx="5.5" cy="7.5" r="6.5" fill="#f5ccd6"/>
+        <circle cx="-5.5" cy="7.5" r="6.5" fill="#eebbca"/>
+        <circle cx="-8.5" cy="-3" r="6.5" fill="#f5ccd6"/>
+        <circle cx="0" cy="0" r="3" fill="#c47488"/>
       </g>
-      <g transform="translate(122, 86) scale(0.85)">
-        <circle cx="0" cy="-10" r="7" fill="#fce0e8"/>
-        <circle cx="9.5" cy="-3" r="7" fill="#f7b7ca"/>
-        <circle cx="6" cy="8" r="7" fill="#fce0e8"/>
-        <circle cx="-6" cy="8" r="7" fill="#f7b7ca"/>
-        <circle cx="-9.5" cy="-3" r="7" fill="#fce0e8"/>
-        <circle cx="0" cy="0" r="3.5" fill="#d46a84"/>
+      <g transform="translate(116, 86) scale(0.85)">
+        <circle cx="0" cy="-9" r="6.5" fill="#fbe2e8"/>
+        <circle cx="8.5" cy="-3" r="6.5" fill="#eebbca"/>
+        <circle cx="5.5" cy="7.5" r="6.5" fill="#fbe2e8"/>
+        <circle cx="-5.5" cy="7.5" r="6.5" fill="#eebbca"/>
+        <circle cx="-8.5" cy="-3" r="6.5" fill="#fbe2e8"/>
+        <circle cx="0" cy="0" r="3" fill="#c47488"/>
       </g>
-      <g transform="translate(65, 112) scale(0.65)">
-        <circle cx="0" cy="-10" r="7" fill="#f7b7ca"/>
-        <circle cx="9.5" cy="-3" r="7" fill="#fce0e8"/>
-        <circle cx="6" cy="8" r="7" fill="#f7b7ca"/>
-        <circle cx="-6" cy="8" r="7" fill="#fce0e8"/>
-        <circle cx="-9.5" cy="-3" r="7" fill="#f7b7ca"/>
-        <circle cx="0" cy="0" r="3.5" fill="#d46a84"/>
+      <!-- Chìa khóa vintage góc phải -->
+      <g transform="translate(185, 118) rotate(32)" stroke="#b4935e" stroke-width="1.8" fill="none">
+        <circle cx="0" cy="0" r="10"/>
+        <circle cx="0" cy="0" r="4.5"/>
+        <line x1="0" y1="10" x2="0" y2="38"/>
+        <line x1="0" y1="28" x2="7" y2="28"/>
+        <line x1="0" y1="34" x2="5" y2="34"/>
       </g>
-      <ellipse cx="75" cy="155" rx="5" ry="2.8" transform="rotate(25 75 155)" fill="#f4b8c8"/>
-      <ellipse cx="145" cy="148" rx="4.5" ry="2.5" transform="rotate(-18 145 148)" fill="#f9c8d6"/>
-      <g transform="translate(42, 48) rotate(-12)">
-        <path d="M0 10 Q14 2 28 8 Q18 12 12 16 L20 26 L8 18 L-4 24 L4 14 Q-4 12 0 10 Z" fill="#2c5270"/>
-        <path d="M8 11 Q16 8 22 10 Q15 13 10 14 Z" fill="#ffffff"/>
-      </g>
-      <g transform="translate(158, 125) rotate(18)">
-        <path d="M0 0 C-10 -12, -20 -4, -12 6 C-6 10, -2 4, 0 0 Z" fill="#a8d0eb" stroke="#5b8db3" stroke-width="0.8"/>
-        <path d="M0 0 C10 -12, 20 -4, 12 6 C6 10, 2 4, 0 0 Z" fill="#f7b7ca" stroke="#d46a84" stroke-width="0.8"/>
-        <path d="M0 2 C-8 6, -12 14, -4 14 C0 13, 0 6, 0 2 Z" fill="#d7eaf7"/>
-        <path d="M0 2 C8 6, 12 14, 4 14 C0 13, 0 6, 0 2 Z" fill="#fce0e8"/>
+      <ellipse cx="70" cy="148" rx="4.5" ry="2.5" transform="rotate(24 70 148)" fill="#eebbca"/>
+      <ellipse cx="140" cy="142" rx="4" ry="2.2" transform="rotate(-18 140 142)" fill="#f5ccd6"/>
+    </svg>
+
+    <!-- Nhành hoa góc trái trên -->
+    <svg class="decor-top-left" viewBox="0 0 160 150" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M-6 24 C28 38, 60 58, 92 84" stroke="#9e827a" stroke-width="2" stroke-linecap="round"/>
+      <path d="M40 46 C48 26, 62 16, 76 14" stroke="#9e827a" stroke-width="1.5" stroke-linecap="round"/>
+      <path d="M76 14 C86 8, 92 14, 84 22 C78 24, 74 18, 76 14 Z" fill="#a8bfa2"/>
+      <g transform="translate(46, 50) scale(0.75)">
+        <circle cx="0" cy="-9" r="6.5" fill="#f5ccd6"/>
+        <circle cx="8.5" cy="-3" r="6.5" fill="#eebbca"/>
+        <circle cx="5.5" cy="7.5" r="6.5" fill="#f5ccd6"/>
+        <circle cx="-5.5" cy="7.5" r="6.5" fill="#eebbca"/>
+        <circle cx="-8.5" cy="-3" r="6.5" fill="#f5ccd6"/>
+        <circle cx="0" cy="0" r="3" fill="#c47488"/>
       </g>
     </svg>
 
+    <!-- Nhành lá rêu & hoa hồng góc trái dưới -->
     <svg class="decor-bottom-left" viewBox="0 0 220 180" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M-10 165 C45 145, 95 118, 145 82" stroke="#8a6268" stroke-width="2.8" stroke-linecap="round"/>
-      <path d="M55 135 C75 142, 98 140, 118 132" stroke="#8a6268" stroke-width="1.8" stroke-linecap="round"/>
-      <path d="M145 82 C156 72, 166 76, 160 86 C155 90, 148 86, 145 82 Z" fill="#89b8a8"/>
-      <g transform="translate(92, 114) scale(0.8)">
-        <circle cx="0" cy="-10" r="7" fill="#f9c8d6"/>
-        <circle cx="9.5" cy="-3" r="7" fill="#f7b7ca"/>
-        <circle cx="6" cy="8" r="7" fill="#f9c8d6"/>
-        <circle cx="-6" cy="8" r="7" fill="#f7b7ca"/>
-        <circle cx="-9.5" cy="-3" r="7" fill="#f9c8d6"/>
-        <circle cx="0" cy="0" r="3.5" fill="#d46a84"/>
+      <path d="M-10 162 C45 142, 95 116, 145 80" stroke="#9e827a" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="M55 134 C75 140, 98 138, 118 130" stroke="#9e827a" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M145 80 C156 70, 166 74, 160 84 C155 88, 148 84, 145 80 Z" fill="#a8bfa2"/>
+      <g transform="translate(92, 112) scale(0.82)">
+        <circle cx="0" cy="-9" r="6.5" fill="#f5ccd6"/>
+        <circle cx="8.5" cy="-3" r="6.5" fill="#eebbca"/>
+        <circle cx="5.5" cy="7.5" r="6.5" fill="#f5ccd6"/>
+        <circle cx="-5.5" cy="7.5" r="6.5" fill="#eebbca"/>
+        <circle cx="-8.5" cy="-3" r="6.5" fill="#f5ccd6"/>
+        <circle cx="0" cy="0" r="3" fill="#c47488"/>
       </g>
-      <g transform="translate(155, 52) rotate(-20)">
-        <path d="M0 0 C-9 -10, -18 -3, -10 5 C-5 8, -2 3, 0 0 Z" fill="#f7b7ca"/>
-        <path d="M0 0 C9 -10, 18 -3, 10 5 C5 8, 2 3, 0 0 Z" fill="#a8d0eb"/>
+      <g transform="translate(154, 52) rotate(-18)">
+        <path d="M0 0 C-9 -10, -18 -3, -10 5 C-5 8, -2 3, 0 0 Z" fill="#eebbca"/>
+        <path d="M0 0 C9 -10, 18 -3, 10 5 C5 8, 2 3, 0 0 Z" fill="#b8c7b3"/>
       </g>
     </svg>
 
-    <header class="scroll-wrapper">
-      <div class="scroll-frame">
-        <div class="scroll-roller left" aria-hidden="true"></div>
-        <div class="scroll-roller right" aria-hidden="true"></div>
+    <header class="hero-wrapper">
+      <div class="hero-frame">
+        <!-- Nơ ruy băng coquette -->
+        <svg class="hero-bow" viewBox="0 0 120 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M56 22 C40 6, 14 8, 18 24 C20 34, 42 32, 56 24 Z" fill="#dfa6b5" stroke="#c47488" stroke-width="1.2"/>
+          <path d="M64 22 C80 6, 106 8, 102 24 C100 34, 78 32, 64 24 Z" fill="#dfa6b5" stroke="#c47488" stroke-width="1.2"/>
+          <path d="M55 25 L40 50 L49 46 L59 28 Z" fill="#e8b8c5" stroke="#c47488" stroke-width="1"/>
+          <path d="M65 25 L80 50 L71 46 L61 28 Z" fill="#e8b8c5" stroke="#c47488" stroke-width="1"/>
+          <ellipse cx="60" cy="23" rx="7" ry="6" fill="#f3d5de" stroke="#c47488" stroke-width="1.2"/>
+        </svg>
 
         <div class="hero-badge">Thư Các Danh Tự</div>
         <h1>Danh tự có ý, mỹ tự có hồn.</h1>
+        <p class="hero-subtitle">Nơi chữ tình nương náu, mạch thơ khơi nguồn</p>
+        <div class="hero-divider">❀</div>
 
         <div class="hero-proclamation">
           <p class="author-intro">Danh tự do Phan Đoan Bút Lệ đích thân suy tưởng và chấp bút.</p>
